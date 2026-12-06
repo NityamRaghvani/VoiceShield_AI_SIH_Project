@@ -36,7 +36,7 @@
 
 <p align="center">
   <b>Bilingual Hindi Interface Support</b><br/>
-  <img src="assets/hindi_ui.png" alt="Hindi Interface" width="600"/>
+  <img src="assets/hindi_UI.png" alt="Hindi Interface" width="600"/>
 </p>
 
 ---
