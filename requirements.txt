@@ -1,0 +1,22 @@
+# Backend & API
+fastapi
+uvicorn
+python-multipart
+
+# Data & Machine Learning
+numpy
+pandas
+scipy
+scikit-learn
+joblib
+
+# Audio & Deep Learning (WavLM + DSP)
+librosa
+soundfile
+torch
+transformers
+
+# Dataset Ingestion & Synthetic Voice Generation
+datasets
+huggingface_hub
+edge-tts
