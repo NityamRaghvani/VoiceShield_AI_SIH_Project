@@ -1,0 +1,1916 @@
+{
+  "summary": {
+    "total_samples": 210,
+    "train_samples": 136,
+    "val_samples": 31,
+    "test_samples": 43,
+    "languages": [
+      "en",
+      "hi",
+      "gu"
+    ],
+    "conditions": [
+      "clean",
+      "telephony",
+      "compressed",
+      "noisy",
+      "speaker_replay"
+    ]
+  },
+  "train": [
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_002_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_009_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_004_noisy.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_gu_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_002_noisy.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_gu_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_004_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_000_noisy.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_hi_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_009_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_007_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_001_clean.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_en_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_001_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_003_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_008_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_003_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_006_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_003_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_003_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_001_telephony.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_gu_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_003_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_001_noisy.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_gu_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_002_noisy.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_hi_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_006_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_007_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_001_telephony.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_en_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_005_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_004_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_007_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_002_compressed.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_en_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_001_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_007_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_000_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_002_clean.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_gu_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_004_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_004_clean.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_hi_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_000_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_000_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_000_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_001_compressed.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_gu_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_008_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_001_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_000_clean.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_en_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_000_noisy.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_en_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_007_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_005_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_000_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_001_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_001_clean.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_gu_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_000_telephony.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_en_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_005_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_008_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_001_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_006_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_008_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_007_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_001_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_009_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_002_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_002_telephony.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_hi_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_004_noisy.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_en_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_004_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_003_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_002_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_005_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_002_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_006_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_000_telephony.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_gu_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_004_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_008_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_001_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_004_telephony.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_en_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_005_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_003_clean.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_gu_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_000_compressed.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_gu_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_009_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_003_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_006_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_009_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_008_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_004_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_004_compressed.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_hi_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_006_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_000_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_008_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_004_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_004_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_002_compressed.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_gu_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_001_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_005_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_007_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_002_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_009_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_006_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_007_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_006_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_001_compressed.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_hi_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_009_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_009_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_009_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_009_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_008_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_001_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_004_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_001_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_004_clean.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_en_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_000_clean.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_hi_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_004_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_004_telephony.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_gu_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_001_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_000_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_008_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_003_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_007_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_001_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_002_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_000_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_004_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_003_compressed.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_en_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_008_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_005_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_001_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_001_noisy.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_en_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_000_noisy.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_gu_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_002_noisy.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_en_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_006_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_003_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_009_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_008_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_000_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_002_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_004_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_001_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_004_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_002_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_002_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_005_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_003_telephony.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_en_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_002_telephony.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_gu_2",
+      "is_human": true
+    }
+  ],
+  "val": [
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_003_noisy.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_hi_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_007_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_000_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_001_compressed.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_en_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_003_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_007_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_000_clean.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_gu_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_005_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_005_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_003_clean.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_en_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_006_noisy.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_005_speaker_replay.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "speaker_replay",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_001_telephony.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_hi_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_008_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_001_noisy.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_hi_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_007_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_005_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_007_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_002_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_008_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_004_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_008_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_002_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_003_compressed.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_gu_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_swara_007_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_swara",
+      "speaker": "synth_edge_swara",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_002_clean.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_hi_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_002_compressed.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_hi_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_005_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_000_noisy.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_007_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_003_telephony.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_gu_3",
+      "is_human": true
+    }
+  ],
+  "test": [
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_005_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_004_noisy.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_hi_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_002_telephony.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_en_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_001_clean.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_hi_1",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_000_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_003_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_003_clean.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_hi_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_003_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_005_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_003_noisy.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_en_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_003_compressed.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_hi_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_006_compressed.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_000_speaker_replay.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "speaker_replay",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_003_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_002_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_004_telephony.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_hi_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_003_telephony.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_hi_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_000_telephony.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "human_natural",
+      "speaker": "human_hi_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_000_telephony.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "telephony",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_003_speaker_replay.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "speaker_replay",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_edge_madhur_006_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "edge_madhur",
+      "speaker": "synth_edge_madhur",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_006_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_gtts_gu_008_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "gtts_gu",
+      "speaker": "synth_gtts_gu",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_009_noisy.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_004_compressed.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_en_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_niranjan_001_telephony.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "telephony",
+      "engine": "edge_niranjan",
+      "speaker": "synth_edge_niranjan",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_004_compressed.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_gu_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_002_clean.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_en_2",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_002_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_003_noisy.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "noisy",
+      "engine": "human_natural",
+      "speaker": "human_gu_3",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_009_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_002_compressed.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_009_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_jenny_006_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_jenny",
+      "speaker": "synth_edge_jenny",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_000_compressed.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "compressed",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_hi_gtts_hi_002_clean.wav",
+      "label": "spoof",
+      "language": "hi",
+      "condition": "clean",
+      "engine": "gtts_hi",
+      "speaker": "synth_gtts_hi",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_hi_human_000_compressed.wav",
+      "label": "bonafide",
+      "language": "hi",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_hi_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_gu_human_004_clean.wav",
+      "label": "bonafide",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "human_natural",
+      "speaker": "human_gu_4",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\bonafide_en_human_000_compressed.wav",
+      "label": "bonafide",
+      "language": "en",
+      "condition": "compressed",
+      "engine": "human_natural",
+      "speaker": "human_en_0",
+      "is_human": true
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_gtts_en_003_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "gtts_en",
+      "speaker": "synth_gtts_en",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_neerja_009_telephony.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "telephony",
+      "engine": "edge_neerja",
+      "speaker": "synth_edge_neerja",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_en_edge_prabhat_004_clean.wav",
+      "label": "spoof",
+      "language": "en",
+      "condition": "clean",
+      "engine": "edge_prabhat",
+      "speaker": "synth_edge_prabhat",
+      "is_human": false
+    },
+    {
+      "path": "C:\\Users\\nvr92\\Desktop\\SIH\\data\\processed\\spoof_gu_edge_dhwani_006_clean.wav",
+      "label": "spoof",
+      "language": "gu",
+      "condition": "clean",
+      "engine": "edge_dhwani",
+      "speaker": "synth_edge_dhwani",
+      "is_human": false
+    }
+  ]
+}

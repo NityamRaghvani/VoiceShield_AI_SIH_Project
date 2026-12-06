@@ -1,0 +1,17 @@
+# Python & Virtual Environments
+__pycache__/
+*.pyc
+venv/
+.venv/
+env/
+
+# Large Datasets & Feature Caches (Too big for GitHub)
+data/indicvoices_hi/
+data/generated_hi_fakes/
+data/fused_features_cache.joblib
+*.wav
+*.mp3
+
+# Secrets & OS files
+.env
+.DS_Store
