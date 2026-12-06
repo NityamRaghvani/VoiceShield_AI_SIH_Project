@@ -36,7 +36,7 @@
 
 <p align="center">
   <b>Hindi Interface Localization</b><br/>
-  <img src="assets/hindi_ui.png" alt="Hindi Interface" width="520"/>
+  <img src="assets/hindi_UI.png" alt="Hindi Interface" width="520"/>
 </p>
 
 ---
