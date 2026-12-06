@@ -44,34 +44,75 @@
 ## Architecture
 
 ```text
-+-------------------------------------------------------------------+
-|                         Audio Input (16 kHz Mono WAV)             |
-+-------------------------------------------------------------------+
-                                  |
-                                  v
-+-------------------------------------------------------------------+
-|              4.0s Sliding Window Slicer (2.0s Stride)             |
-+-------------------------------------------------------------------+
-                 |                                   |
-                 v                                   v
-+---------------------------------+ +-------------------------------+
-|     WavLM Neural Encoder        | |    DSP Acoustic Extractor     |
-|  768-dim Deep Acoustic Cues     | | 60-dim Physics Cues (50Hz)    |
-+---------------------------------+ +-------------------------------+
-                 |                                   |
-                 +-----------------+-----------------+
-                                   |
-                                   v
-+-------------------------------------------------------------------+
-|        Feature Fusion & Scaling (828-dim Fused Vector)            |
-+-------------------------------------------------------------------+
-                                   |
-                                   v
-+-------------------------------------------------------------------+
-|      Calibrated Classifier + 5-Factor Forensic Sub-Scores         |
-+-------------------------------------------------------------------+
-                                   |
-                                   v
-+-------------------------------------------------------------------+
-|         Output: AI Risk % + Verdict + Per-Segment Timeline        |
-+-------------------------------------------------------------------+
+Audio Input (16 kHz Mono WAV)
+ │
+ ▼
+Sliding Window Slicer (4.0s chunks, 2.0s stride)
+ │
+ ├──► WavLM SSL Encoder (Frozen) ──────► 768-dim Deep Acoustic Features
+ │
+ └──► DSP Acoustic Extractor (50 Hz) ──►  60-dim Physical Speech Cues
+                                                 │
+                                                 ▼
+                                  Feature Fusion & Scaling
+                                       (828-dim Vector)
+                                                 │
+                                                 ▼
+                            Calibrated Classifier + 5 Forensic Sub-Scores
+                                                 │
+                                                 ▼
+                         Output: AI Risk % • Verdict • Per-Segment Timeline
+```
+
+### Folder Guide
+
+* `backend/` — FastAPI server (`app.py`), audio normalization (`audio_processing.py`), and sliding-window inference (`inference.py`)
+* `model/` — 828-dim feature extraction, calibrated classifier, and 5-fold training scripts
+* `train_pipeline.py` — Streaming `IndicVoices` Hindi ingestion and synthetic fake generator
+* `voiceshield_advanced.html` — Frontend dashboard UI
+* `assets/` — Dashboard preview screenshots
+
+---
+
+## Quick Start
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/NityamRaghvani/VoiceShield_AI_SIH_Project.git](https://github.com/NityamRaghvani/VoiceShield_AI_SIH_Project.git)
+cd VoiceShield_AI_SIH_Project
+```
+
+### 2. Install Dependencies
+```bash
+pip install fastapi uvicorn python-multipart numpy pandas scipy scikit-learn joblib librosa soundfile torch transformers datasets huggingface_hub edge-tts
+```
+
+### 3. Run the FastAPI Server
+```bash
+uvicorn backend.app:app --reload --port 8000
+```
+
+### 4. Open the Dashboard
+Open `voiceshield_advanced.html` (or visit `http://localhost:8000`) in your browser to upload an audio clip or record live speech.
+
+---
+
+## Results
+
+### API Verification (`POST /api/analyze`)
+
+| Sample | Language | AI Risk | Verdict | Confidence |
+| :--- | :---: | :---: | :--- | :---: |
+| Human Technical Speech | EN | **16%** | Likely Human | 84% |
+| ElevenLabs Voice Clone | EN | **92%** | Likely AI-Generated | 91% |
+| IndicVoices Speaker | HI | **1%** | Likely Human | 97% |
+| Neural TTS Clone | HI | **98%** | Likely AI-Generated | 96% |
+
+### Pipeline Upgrade vs. Baseline
+
+| Metric | Current Pipeline | Previous Baseline |
+| :--- | :---: | :---: |
+| **Peak Accuracy** | **95.98%** | 92.77% |
+| **Mean AUC-ROC** | **0.9806** | ~0.9100 |
+| **Low-Pitch FPR (<110 Hz)** | **13.01%** | >45.0% |
+| **Language Scope** | English + Hindi | EN / HI / GU (uncalibrated) |
