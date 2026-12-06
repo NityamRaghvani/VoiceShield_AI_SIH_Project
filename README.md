@@ -71,6 +71,8 @@ Sliding Window Slicer (4.0s chunks, 2.0s stride)
 * `train_pipeline.py` — Streaming `IndicVoices` Hindi ingestion and synthetic fake generator
 * `voiceshield_advanced.html` — Frontend dashboard UI
 * `assets/` — Dashboard preview screenshots
+* `requirements.txt` — Python dependencies for one-command setup
+* `LICENSE` — MIT License
 
 ---
 
@@ -116,3 +118,9 @@ Open `voiceshield_advanced.html` (or visit `http://localhost:8000`) in your brow
 | **Mean AUC-ROC** | **0.9806** | ~0.9100 |
 | **Low-Pitch FPR (<110 Hz)** | **13.01%** | >45.0% |
 | **Language Scope** | English + Hindi | EN / HI / GU (uncalibrated) |
+
+---
+
+## License
+
+This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
