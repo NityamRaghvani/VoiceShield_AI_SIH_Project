@@ -9,7 +9,7 @@
 [![Languages](https://img.shields.io/badge/LANG-EN%20%7C%20HI-FF9500?style=for-the-badge)](#results)
 [![Backend](https://img.shields.io/badge/API-FASTAPI-009688?style=for-the-badge)](#quick-start)
 
-[Overview](#project-overview) • [UI Preview](#live-ui-preview) • [Results](#results) • [Architecture](#architecture) • [Quick Start](#quick-start)
+[Overview](#project-overview) • [UI Preview](#live-ui-preview) • [Architecture](#architecture) • [Quick Start](#quick-start) • [Results](#results)
 
 </div>
 
@@ -17,7 +17,7 @@
 
 ## Project Overview
 
-**VoiceShield AI** flags synthetic voice clones and spliced fake audio in real time. It analyzes **4-second sliding windows** using an **828-dimensional feature vector** (`768` WavLM neural features + `60` DSP speech/biological cues like vocal micro-tremors, breathing pauses, and formant regularity) so users get both a risk score and clear forensic reasons.
+**VoiceShield AI** flags synthetic voice clones and spliced fake audio in real time to prevent voice impersonation and fraud. Rather than acting as a black box, it inspects audio across **4-second sliding windows** using an **828-dimensional fused vector** (`768` WavLM neural features + `60` DSP physical speech cues such as vocal micro-tremors, breathing pauses, and formant regularity).
 
 | Highlight | Summary |
 | :--- | :--- |
@@ -36,45 +36,42 @@
 
 <p align="center">
   <b>Hindi Interface Localization</b><br/>
-  <img src="assets/hindi_UI.png" alt="Hindi Interface" width="520"/>
+  <img src="assets/hindi_ui.png" alt="Hindi Interface" width="520"/>
 </p>
-
----
-
-## Results
-
-### API Verification (`POST /api/analyze`)
-
-| Sample | Language | AI Risk | Verdict | Confidence |
-| :--- | :---: | :---: | :--- | :---: |
-| Human Technical Speech | EN | **16%** | Likely Human | 84% |
-| ElevenLabs Voice Clone | EN | **92%** | Likely AI-Generated | 91% |
-| IndicVoices Speaker | HI | **1%** | Likely Human | 97% |
-| Neural TTS Clone | HI | **98%** | Likely AI-Generated | 96% |
-
-### Pipeline Upgrade vs. Baseline
-
-| Metric | Current Pipeline | Previous Baseline |
-| :--- | :---: | :---: |
-| **Peak Accuracy** | **95.98%** | 92.77% |
-| **Mean AUC-ROC** | **0.9806** | ~0.9100 |
-| **Low-Pitch FPR (<110 Hz)** | **13.01%** | >45.0% |
-| **Language Scope** | English + Hindi | EN / HI / GU (uncalibrated) |
 
 ---
 
 ## Architecture
 
 ```text
-Audio (16 kHz Mono)
- └──► 4.0s Sliding Windows (2.0s hop)
-       ├──► WavLM Encoder ────────► 768-dim Neural Cues
-       └──► DSP Extractor (50Hz) ─►  60-dim Physics Cues
-                                          │
-                              Fuse & Scale ◄┘
-                                    │
-                            828-dim Vector
-                                    │
-                       Classifier + 5 Sub-Scores
-                                    │
-                         Risk % + Verdict + Segments
++-------------------------------------------------------------------+
+|                         Audio Input (16 kHz Mono WAV)             |
++-------------------------------------------------------------------+
+                                  |
+                                  v
++-------------------------------------------------------------------+
+|              4.0s Sliding Window Slicer (2.0s Stride)             |
++-------------------------------------------------------------------+
+                 |                                   |
+                 v                                   v
++---------------------------------+ +-------------------------------+
+|     WavLM Neural Encoder        | |    DSP Acoustic Extractor     |
+|  768-dim Deep Acoustic Cues     | | 60-dim Physics Cues (50Hz)    |
++---------------------------------+ +-------------------------------+
+                 |                                   |
+                 +-----------------+-----------------+
+                                   |
+                                   v
++-------------------------------------------------------------------+
+|        Feature Fusion & Scaling (828-dim Fused Vector)            |
++-------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------+
+|      Calibrated Classifier + 5-Factor Forensic Sub-Scores         |
++-------------------------------------------------------------------+
+                                   |
+                                   v
++-------------------------------------------------------------------+
+|         Output: AI Risk % + Verdict + Per-Segment Timeline        |
++-------------------------------------------------------------------+
