@@ -15,6 +15,7 @@ data/fused_features_cache.joblib
 # Secrets & OS files
 .env
 .env.*
+!.env.example
 .DS_Store
 
 # Model Assets (too large for repo, provisioned at build time)

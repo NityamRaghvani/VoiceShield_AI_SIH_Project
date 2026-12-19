@@ -1,342 +1,255 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VoiceShield AI — Smart India Hackathon 2026</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/5.0.0/github-markdown.min.css">
-  <style>
-    body { max-width: 800px; margin: 0 auto; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #24292e; }
-    h1 { font-size: 2rem; color: #1a73e8; margin-bottom: 10px; }
-    h2 { font-size: 1.5rem; color: #1a73e8; border-bottom: 1px solid #dfe1e5; padding-bottom: 5px; margin-top: 30px; }
-    .shields { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
-    .shields span { background: #e4e6e8; padding: 5px 10px; border-radius: 12px; font-size: 0.85rem; }
-    .accuracy { color: #34a853; font-weight: bold; }
-    .candidate { color: #fb8c00; font-weight: bold; }
-  </style>
-</head>
-<body>
-  <div align="center">
+# VoiceShield V2 — Acoustic Voice Authenticity
 
-# 🛡️ VoiceShield AI — Real-Time Deepfake Voice Detection
-
-*Hybrid neural-acoustic voice deepfake detector combining WavLM embeddings with speech physics for English & Hindi*
-
-[![Backbone](https://img.shields.io/badge/BACKBONE-WAVLM%20(768--DIM)-007AFF?style=for-the-badge)](https://huggingface.co/microsoft/wavlm-base-plus)
-[![Features](https://img.shields.io/badge/FUSED-828--DIM%20(SSL%20%2B%20DSP)-34C759?style=for-the-badge)](#architecture)
-[![Languages](https://img.shields.io/badge/LANG-EN%20%7C%20HI-FF9500?style=for-the-badge)](#results)
-[![Backend](https://img.shields.io/badge/API-FASTAPI-009688?style=for-the-badge)](#quick-start)
-
-</div>
+**Multilingual acoustic forensics and AI-generated voice detection** powered by WavLM embeddings and spectral analysis.
 
 ---
 
 ## Project Overview
 
-**VoiceShield AI** flags synthetic voice clones and spliced fake audio in real time to prevent voice impersonation and fraud. Rather than acting as a black box, it inspects audio across **4-second sliding windows** using an **828-dimensional fused vector** (`768` WavLM neural features + `60` DSP physical speech cues such as vocal micro-tremors, breathing pauses, and formant regularity).
+VoiceShield V2 is a production-ready API for detecting AI-generated (synthetic) vs. human (bonafide) speech. It uses a fused acoustic embedding approach: 768-dimensional WavLM-base-plus embeddings combined with 60-dimensional DSP features (pitch, spectral centroid, ZCR, MFCCs, spectral rolloff, bandwidth, flatness) into an 828-dimensional vector, classified by a calibrated Logistic Regression model.
 
-| Highlight | Summary |
-| :--- | :--- |
-| **Production Model (Active)** | AUC-ROC **0.9806** from V1 5-fold CV on 912 samples (baseline) |
-| **Candidate Model (Experiment)** | **100%** accuracy, **1.0** ROC-AUC on 200-sample held-out test set (Phase 3, deterministic stratified 80/10/10 split) |
-| **Low-Pitch Real FPR (<110 Hz)** | **13.01%** (reduced from `>45%` via `50 Hz` pitch floor + calibration) |
-| **Languages** | English & Hindi (`ai4bharat/IndicVoices` + neural TTS). Gujarati not supported (Kaggle dataset is language-agnostic, excluded from language-specific metrics) |
-
----
-
-## Live UI Preview
-
-| AI Clone Detected (91% Risk) | Authentic Human Voice (11% Risk) |
-| :---: | :---: |
-| <img src="assets/ai_detected.png" alt="AI Clone Detection" width="400"/> | <img src="assets/human_verified.png" alt="Authentic Human Detection" width="400"/> |
-
-<p align="center">
-  <b>Hindi Interface Localization</b><br/>
-  <img src="assets/hindi_UI.png" alt="Hindi Interface" width="520"/>
-</p>
+The system supports **English and Hindi** audio. Gujarati and other languages are not supported.
 
 ---
 
 ## Architecture
 
-```text
-Audio Input (16 kHz Mono WAV)
- │
- ▼
-Sliding Window Slicer (4.0s chunks, 2.0s stride)
- │
- ├──► WavLM SSL Encoder (Frozen) ──────► 768-dim Deep Acoustic Features
- │
- └──► DSP Acoustic Extractor (50 Hz) ──►  60-dim Physical Speech Cues
-                                                 │
-                                                 ▼
-                                  Feature Fusion & Scaling
-                                       (828-dim Vector)
-                                                 │
-                                                 ▼
-                            Production Classifier (Active)
-                                       (CalibratedVoiceShieldModel)
-                                                 │
-                                                 ▼
-                         Output: AI Risk % • Verdict • Per-Segment Timeline
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                        API Layer (FastAPI)                       │
+│  /api/analyze-file  •  /api/analyze-recording  •  /api/health   │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      Audio Processing Pipeline                   │
+│  decode → validate (≥5s, ≥8kHz) → trim silence → normalize      │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      Feature Extraction                          │
+│  WavLM-base-plus (768-d)  +  60-d DSP  →  828-d fused vector   │
+└─────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                      Classifier (Logistic Regression)            │
+│  Calibrated probabilities → risk score (0-100) → label           │
+└─────────────────────────────────────────────────────────────────┘
 ```
 
-### Model Versions
+**Production model**: `model/weights/production_model.joblib` (Logistic Regression, C=1.0, calibrated via 5-fold CV on 912 samples)
 
-| Model | Type | Accuracy | ROC-AUC | Dataset | Split |
-|---|---|---|---|---|---|
-| **Production** (`model/weights/production_model.joblib`) | CalibratedVoiceShieldModel (Logistic Regression + StandardScaler) | V1 baseline: 92.77% avg accuracy, 0.9745 AUC (5-fold CV on 912 samples) | 0.9745 | Kaggle human-nonhuman | 5-fold CV |
-| **Candidate** (`model/weights/candidate/`) | CalibratedVoiceShieldModel (LR + Scaler + meta-ensemble) | **100%** accuracy, **1.0** ROC-AUC | 1.0 | Kaggle human-nonhuman | Held-out test: 200 samples (80/10/10 stratified) |
-
-**Do not integrate the candidate model into production inference.** The production model at `model/weights/production_model.joblib` remains the active inference model. The candidate experiment used deterministic stratified splits with no source leakage, but perfect test metrics reflect simple separability on that specific split, not generalizable performance.
-
-V1 cross-validation and candidate held-out test results are **not directly comparable**: V1 used 5-fold CV on 912 samples; candidate used an independent 80/10/10 split of 2000 total samples (1601 train + 200 val + 200 test).
-
-### Folder Guide
-
-* `backend/` — FastAPI server (`app.py`), audio normalization (`audio_processing.py`), and sliding-window inference (`inference.py`)
-* `model/` — 828-dim feature extraction, calibrated classifier, and 5-fold training scripts
-* `train_pipeline.py` — Streaming `IndicVoices` Hindi ingestion and synthetic fake generator
-* `voiceshield_advanced.html` — Frontend dashboard UI
-* `assets/` — Dashboard preview screenshots
-* `requirements.txt` — Python dependencies for one-command setup
-* `LICENSE` — MIT License
+**Embedding model**: WavLM-base-plus (microsoft/wavlm-base-plus, revision `b21194173c0af7e94822c1776d162e2659fd4761`), ~1 GB, provisioned at Docker build time.
 
 ---
 
-## Quick Start
+## Current Active Production Model
 
-### 1. Clone the Repository
+| Metric | Value | Notes |
+|--------|-------|-------|
+| Avg Accuracy (5-fold CV) | 92.77% | On 912 samples (English + Hindi) |
+| AUC-ROC (5-fold CV) | 0.9745 | Same |
+| Low-Pitch FPR (<110 Hz) | 13.01% | Calibrated via 50 Hz pitch floor |
 
-```bash
-git clone https://github.com/NityamRaghvani/VoiceShield_AI_SIH_Project.git
-cd VoiceShield_AI_SIH_Project
-```
+**Calibration thresholds** (do not change without re-calibration):
+- `ai_risk ≥ 62` → "Likely AI"
+- `ai_risk ≤ 38` → "Likely Human"
+- Otherwise → "Uncertain / Inconclusive"
 
-### 2. Install Dependencies
-
-```bash
-pip install -r backend/requirements.txt
-```
-
-### 3. Run the FastAPI Server
-
-```bash
-python backend/app.py
-```
-
-The server starts on `http://127.0.0.1:8000`. The canonical ASGI entry point is `backend.app.main:app` (also usable as `uvicorn backend.app.main:app --reload --port 8000` from the repository root).
-
-### 4. Open the Dashboard
-
-Open `voiceshield_advanced.html` (or visit `http://localhost:8000`) in your browser to upload an audio clip or record live speech.
+> **Disclaimer**: These are cross-validation results on the training distribution. Real-world accuracy varies with audio quality, channel effects, language, and speaker characteristics. No performance guarantees are made for production use.
 
 ---
 
-## Docker
+## Features
 
-The Docker image builds on `python:3.11-slim`, provisions the pinned WavLM weights at build time, and runs inference locally/offline at runtime.
+- **File upload analysis**: POST `/api/analyze-file` — multipart form upload (max 25 MB, max 300s)
+- **Recording analysis**: POST `/api/analyze-recording` — base64-encoded audio with metadata
+- **Health checks**: GET `/api/health` (liveness) and GET `/api/ready` (readiness)
+- **Feedback API**: POST `/api/feedback` — collect user corrections for model improvement
+- **Report export**: GET `/api/report/{analysis_id}` — download JSON report
+- **Error reporting**: POST `/api/report-error` — flag misclassifications
+- **Frontend**: Single-file `voiceshield_advanced.html` with drag-drop, recording, theme toggle, visualization
 
-```bash
-docker build -t voiceshield-v2 .
-docker run -p 8000:8000 voiceshield-v2
-```
+---
 
-### Render Deployment
+## Technology Stack
 
-```bash
-# Render.yaml for automated deployments
-# See backend/Render.yaml for complete configuration
-```
-
-**Environment Variables for Render:**
-- `VOICESHIELD_WAVLM_MODEL_PATH`: Set to `/opt/model_assets/wavlm-base-plus` (Render build path)
-- `VOICESHIELD_FEEDBACK_RETENTION_DAYS`: Set to `30` for production
-
-**Build Settings:**
-- Build command: `pip install -r requirements.txt`
-- Start command: `cd backend && python -m app.main`
-- Environment: Python 3.11
-- Auto-deploy on push: enabled
+| Layer | Technology |
+|-------|------------|
+| API | FastAPI 0.110+, Uvicorn |
+| ML | PyTorch 2.1+, torchaudio, transformers 4.45+, scikit-learn 1.4+ |
+| Audio | librosa 0.10+, soundfile, webrtcvad, ffmpeg |
+| Embedding | WavLM-base-plus (Hugging Face) |
+| Frontend | Vanilla HTML/CSS/JS (Inter + JetBrains Mono fonts) |
+| Container | Docker (python:3.11-slim) |
+| Deploy | Render Blueprint (Docker web service) |
 
 ---
 
 ## API Endpoints
 
-| Endpoint | Method | Description |
-|---|---|---|
-| `/` | GET | Serves the frontend dashboard (`voiceshield_advanced.html`) |
-| `/api/health` | GET | Returns health status, model loaded flag, version, uptime, supported languages, hardware inference info, and privacy policy |
-| `/api/ready` | GET | Returns `200 {"status": "ready", "classifier_loaded": true, "wavlm_loaded": true}` if models are loaded, otherwise `503 {"status": "not_ready", "detail": "Required inference models are unavailable."}` |
-| `/api/analyze` | POST | Upload audio (WAV, 16kHz mono preferred) for AI risk assessment. Returns verdict, AI risk %, confidence, forensic sub-scores, duration, and language detection. |
-| `/api/feedback/report-error` | POST | Report a classification error with correct label and optional user notes. Supports consent-based audio retention. |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/health` | Liveness probe |
+| GET | `/api/ready` | Readiness probe (model loaded) |
+| POST | `/api/analyze-file` | Analyze uploaded audio file |
+| POST | `/api/analyze-recording` | Analyze base64-encoded recording |
+| POST | `/api/feedback` | Submit user feedback on result |
+| GET | `/api/report/{analysis_id}` | Export analysis report (JSON) |
+| POST | `/api/report-error` | Report classification error |
 
-### Request: `/api/analyze`
+### Request/Response Example
 
-- **Content-Type**: `multipart/form-data`
-- **Fields**: `file` (UploadFile — audio WAV file)
+```bash
+# Analyze file
+curl -X POST "https://voiceshield-api.onrender.com/api/analyze-file" \
+  -F "file=@sample.wav"
 
-### Response Fields
-
-- `verdict`: `"Likely AI-Generated"` | `"Likely Human"` | `"Uncertain / Inconclusive"`
-- `ai_risk_percent`: integer 1–99
-- `confidence`: integer 0–100
-- `language_detected`: `"en"` or `"hi"` (display only)
-- `acoustic_risk_percent`: same as `ai_risk_percent`
-- `pretrained_audio_risk`: result from optional pretrained anti-spoof model
-- `duration_seconds`: total audio duration
-- `voiced_seconds`: voiced speech duration
-- `sample_rate`: 16000
-- `total_segments_analyzed`: number of 4.0s windows analyzed
-- `segments`: segment-level risk timeline
-- `explanation`: forensic sub-scores (spectral, pitch stability, missing breathing, formant, embedding anomaly)
-- `forensics_summary`: worst/mean segment risk, RMS energy
-- `analysis_id`: unique identifier for this analysis
-- `filename`: original filename
-- `timestamp`: ISO-format analysis timestamp
-- `disclaimer`: "This tool provides a probabilistic risk assessment and is a decision-support aid, not forensic or legal proof."
-
-### Response: Invalid Audio Handling
-
-- **413**: File too large (>10MB max upload)
-- **400**: Empty file, unsupported format, or inference error
+# Response
+{
+  "analysis_id": "uuid",
+  "label": "Likely AI",
+  "ai_risk": 87,
+  "confidence": 0.93,
+  "processing_time_ms": 1240,
+  "details": {...}
+}
+```
 
 ---
 
-## Audio Validation and Privacy/Consent Features
+## Local Setup
 
-### Audio Validation
+### Prerequisites
+- Docker 24+
+- 2 GB+ RAM available to Docker
+- (Optional) Python 3.11+ for local development without Docker
 
-- All uploaded audio is validated before processing
-- Maximum upload size: 10MB (configurable via `VOICESHIELD_MAX_UPLOAD_MB` env var, default from `backend/core/config.py`)
-- Audio must be 16kHz mono WAV format
-- Sub-1-second clips and zero-energy guards reject invalid input
-- Streaming chunk-by-chunk read prevents unbounded memory buffering
+### With Docker (recommended)
 
-### Privacy and Consent
+```bash
+# Build (context = repo root, Dockerfile = backend/Dockerfile)
+docker build -f backend/Dockerfile -t voiceshield-v2 .
 
-- **Default**: No audio is retained beyond the analysis session
-- **With explicit consent** (via `consent: true` in feedback API request): Audio may be retained for quality improvement purposes
-- Feedback retention policy configurable via `VOICESHIELD_FEEDBACK_RETENTION_DAYS` environment variable
-- If set to a positive integer: audio retained for that many days when consent is provided
-- If unset or `0`: audio not persisted beyond analysis session, even with consent
-- The `/api/feedback/report-error` endpoint accepts a `consent` boolean field
-- Consent is `false` by default; must be explicitly `true` to enable retention
-- Audio retention is tracked per `analysis_id`
+# Run
+docker run -d -p 8000:8000 \
+  -e VOICESHIELD_MAX_UPLOAD_BYTES=26214400 \
+  -e VOICESHIELD_MAX_AUDIO_DURATION_SECONDS=300 \
+  voiceshield-v2
 
----
+# Test
+curl http://localhost:8000/api/health
+```
 
-## Supported-Language Limitations
+### Without Docker (development)
 
-| Language | Status | Notes |
-|---|---|---|
-| **English (en)** | Supported | Full metrics available |
-| **Hindi (hi)** | Supported | Full metrics available |
-| **Gujarati (gu)** | Not supported | Kaggle dataset is language-agnostic; excluded from language-specific metrics here |
+```bash
+# Install dependencies
+pip install -r backend/requirements.txt
 
-All language-specific evaluation exclusions are documented in `evaluate_en_hi_corrected.py` (corrected labels: ALL files in `data/processed/` and `data/generated_hi_fakes/` are AI; no human test samples exist in these folders).
+# Download WavLM model (first run only, ~1 GB)
+python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='microsoft/wavlm-base-plus', revision='b21194173c0af7e94822c1776d162e2659fd4761', local_dir='model_assets/wavlm-base-plus')"
 
----
+# Run
+cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
 
-## Known Technical Limitations
+### Environment Variables (copy `.env.example` to `.env`)
 
-1. **Perfect test metrics (100% accuracy, 1.0 ROC-AUC) are from a candidate experiment on a deterministic held-out 200-sample test set** — not from the production model. The production model (`model/weights/production_model.joblib`) achieves V1 baseline: 92.77% avg accuracy, 0.9745 AUC from 5-fold CV on 912 samples. The candidate model has not been integrated into production inference and should not be claimed as production-ready.
-
-2. **No speaker/source leakage verification**: While splits were deterministic stratified (80/10/10) with no overlapping source IDs verified across train/val/test, this has not been demonstrated via actual source IDs. Reported perfect metrics may reflect simple separability given the split structure, not necessarily robust generalization.
-
-3. **Gujarati not supported**: The Kaggle dataset is language-agnostic; Gujarati files are excluded from language-specific metrics. The production system supports English and Hindi only.
-
-4. **WavLM dependency**: ~1GB model file required at `/~/.cache/huggingface/hub/models--microsoft--wavlm-base-plus/` or provisioned at build time via Docker ARG. Offline/local-only runtime.
-
-5. **5-second minimum gate**: Production behavior requires minimum 5s audio duration; shorter clips are rejected.
-
-6. **Calibration thresholds**: `ai_risk >= 62` → "Likely AI", `<= 38` → "Likely Human", otherwise "Uncertain / Inconclusive". These thresholds are calibrated on the production model and should not be changed without re-calibration.
-
-7. **Feature contract**: 828-dim fused vector (768 WavLM + 60 DSP) must remain unchanged for inference swappability. Do not modify feature extraction, windowing, or aggregation without re-training.
-
-8. **No parallel feature extraction**: Features are extracted one sample at a time via disk-backed memmap (no parallel workers) to avoid memory pressure events that previously killed background pipeline tasks.
-
----
-
-## GitHub Release File List (Proposed)
-
-### Must include:
-- `README.md` — with accurate V2 documentation
-- `backend/app.py` — FastAPI application
-- `backend/app/main.py` — app composition root
-- `backend/app/api/router.py` — API router composition
-- `backend/app/api/routes_health.py` — health/ready endpoints
-- `backend/app/api/routes_analysis.py` — analysis upload endpoint
-- `backend/app/api/routes_feedback.py` — feedback/error reporting endpoint
-- `backend/app/api/routes_analysis.py` — analysis routes
-- `backend/app/api/routes_reports.py` — reports endpoint
-- `backend/inference.py` — inference engine
-- `backend/audio_processing.py` — audio normalization
-- `backend/core/config.py` — settings/configuration
-- `backend/core/exceptions.py` — custom exceptions
-- `backend/core/__init__.py` — core package init
-- `voiceshield_advanced.html` — frontend dashboard UI
-- `assets/ai_detected.png` — AI detection screenshot
-- `assets/human_verified.png` — human voice screenshot
-- `assets/hindi_UI.png` — Hindi UI screenshot
-- `model/weights/production_model.joblib` — production model (untouched)
-- `model/weights/candidate/features/test_evaluation_results.json` — candidate test metrics
-- `model/weights/candidate/features/feature_scaler.joblib` — training-fitted scaler
-- `model/weights/candidate/features/meta_classifier.joblib` — trained LR meta-classifier
-- `model/evaluation_report.json` — V1 baseline metrics
-- `requirements.txt` — Python dependencies
-- `LICENSE` — MIT License
-
-### Should include (conditional):
-- `model/weights/candidate/features/test_features.dat` — 200×828 test feature matrix (only if explicitly needed)
-- `model/weights/candidate/features/val_features.dat` — 200×828 val feature matrix (only if explicitly needed)
-- `model/weights/candidate/features/train_features.dat` — 1601×828 train feature matrix (only if explicitly needed)
-- `model/weights/candidate/features/test_labels.npy` — 200 test labels (only if explicitly needed)
-- `model/weights/candidate/features/val_labels.npy` — 200 val labels (only if explicitly needed)
-- `model/weights/candidate/features/train_labels.npy` — 1601 train labels (only if explicitly needed)
-- `V2_PROGRESS.md` — progress tracking (if project maintains it)
-- `evaluate_en_hi_corrected.py` — corrected EN/HI re-evaluation script
-
-### Should NOT include:
-- `model/train_candidate.py` — training script (already persisted under model/weights/candidate/)
-- `model/train_phase3.py` — Phase 3 training script
-- `model/train_candidate_phase3.py` — candidate Phase 3 script
-- `model/train_meta_only.py` — meta-only training script
-- `tests/` directory — test files are for development, not release artifacts
-- `train_phase3.py` — original Phase 3 script
-- `C:\tmp\voiceshield_eval/` — temporary evaluation outputs
-- Any auto-mode loop state, scheduled wakeup configs, or transient scripts
-- Raw training/validation feature matrices or labels by default (keep under `model/weights/candidate/features/` but not in root release)
+| Variable | Default | Description |
+|----------|---------|-------------|
+| `VOICESHIELD_PROJECT_ROOT` | auto | Project root path |
+| `VOICESHIELD_MODEL_DIR` | auto | Model directory |
+| `VOICESHIELD_CLASSIFIER_PATH` | `model/weights/production_model.joblib` | Classifier artifact |
+| `VOICESHIELD_WAVLM_MODEL_PATH` | `model_assets/wavlm-base-plus` | WavLM local path |
+| `VOICESHIELD_WAVLM_MODEL_ID` | `microsoft/wavlm-base-plus` | HF model ID |
+| `VOICESHIELD_WAVLM_REVISION` | `b21194173c0af7e94822c1776d162e2659fd4761` | Exact revision |
+| `VOICESHIELD_FEEDBACK_RETENTION_DAYS` | 30 | Feedback retention |
+| `VOICESHIELD_MAX_UPLOAD_BYTES` | 10485760 | Max upload (10 MB default) |
+| `VOICESHIELD_MAX_AUDIO_DURATION_SECONDS` | 300 | Max audio length |
+| `VOICESHIELD_ENABLE_TEXT_ANALYSIS` | false | Enable text analysis |
+| `VOICESHIELD_ENABLE_PRETRAINED_ANTI_SPOOF` | false | Enable anti-spoof |
+| `TRANSFORMERS_OFFLINE` | 1 | Offline mode (build) |
+| `HF_HUB_OFFLINE` | 1 | Offline mode (build) |
 
 ---
 
-## Results
+## Render Deployment
 
-### Production Model (Active)
+### Prerequisites
+- Render account
+- **Starter plan (2 GB RAM) or higher** — Free tier (512 MB) will OOM during model load
 
-| Metric | Value | Source |
-|---|---|---|
-| Avg Accuracy (V1 5-fold CV) | 92.77% | `model/evaluation_report.json` on 912 samples |
-| AUC-ROC (V1 5-fold CV) | 0.9745 | `model/evaluation_report.json` on 912 samples |
-| Low-Pitch FPR (<110 Hz) | 13.01% | Calibrated via 50 Hz pitch floor |
+### Deploy via Blueprint
 
-### Candidate Model (Experiment)
+1. Push this repo to GitHub
+2. In Render dashboard: **New → Blueprint**
+3. Connect repository
+4. Render detects `render.yaml` at root
+5. Review and deploy
 
-| Metric | Value | Source |
-|---|---|---|
-| Test Accuracy | **100%** | `model/weights/candidate/features/test_evaluation_results.json` on 200-sample held-out test set |
-| Test Precision | **1.0** | Same |
-| Test Recall | **1.0** | Same |
-| Test Specificity | **1.0** | Same |
-| Test F1 | **1.0** | Same |
-| Test Balanced Accuracy | **1.0** | Same |
-| Test ROC-AUC | **1.0** | Same |
-| Confusion Matrix | TP=100, TN=100, FP=0, FN=0 | Same |
-| Test Sample Count | 200 (100 human + 100 AI) | Same |
-| Split | Deterministic stratified 80/10/10 | No source leakage across train/val/test |
+### Blueprint Configuration (render.yaml)
 
-**V1 cross-validation and candidate held-out test results are not directly comparable.** V1 used 5-fold CV on 912 samples; candidate used independent 80/10/10 split of 2000 total samples.
+- **Service type**: Docker web service (single service)
+- **Dockerfile**: `backend/Dockerfile`
+- **Build context**: Repository root (`.`)
+- **Start command**: `dockerCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"`
+- **Health check**: `/api/health`
+- **No persistent disk** — WavLM is baked into the image at build time
+- **No static site service** — Frontend served by FastAPI or deployed separately
+
+### Required Environment Variables (set in Render dashboard)
+
+All variables from `.env.example` plus:
+- `VOICESHIELD_WAVLM_MODEL_PATH=/app/model_assets/wavlm-base-plus`
+- `HF_HOME=/app/model_assets`
+- `TRANSFORMERS_OFFLINE=1`
+- `HF_HUB_OFFLINE=1`
+- `PYTHONPATH=/app/model:/app/backend`
 
 ---
-</body>
-</html>
+
+## Important Limitations
+
+1. **Languages**: English and Hindi only. Gujarati and others unsupported.
+2. **Minimum audio**: 5 seconds required; shorter clips rejected.
+3. **Sample rate**: 8 kHz minimum; resampled to 16 kHz internally.
+4. **WavLM dependency**: ~1 GB model file required. Must be provisioned at Docker build time (offline runtime).
+5. **No parallel feature extraction**: Sequential processing to limit memory.
+6. **Feature contract**: 828-dim fused vector (768 WavLM + 60 DSP) frozen for inference swappability.
+7. **Calibration thresholds**: Fixed at 38/62; changing requires full re-calibration.
+8. **No real-time streaming**: Batch inference only.
+8. **Resource requirements**: ~900 MiB RAM at runtime; 2 GB instance recommended.
+
+---
+
+## Directory Structure (Release)
+
+```
+.
+├── backend/
+│   ├── app/                 # FastAPI application
+│   ├── core/                # Config, exceptions
+│   ├── services/            # Audio processing, inference, storage
+│   ├── Dockerfile           # Docker build (provisions WavLM)
+│   ├── requirements.txt
+│   └── render.yaml          # (legacy, use root render.yaml)
+├── model/
+│   └── weights/
+│       └── production_model.joblib   # Production classifier
+├── voiceshield_advanced.html         # Canonical frontend
+├── render.yaml                       # Render Blueprint (root)
+├── .env.example                      # Safe config template
+├── .gitignore
+├── requirements.txt                  # Root requirements (minimal)
+├── LICENSE
+└── README.md
+```
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE).

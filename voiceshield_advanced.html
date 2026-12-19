@@ -3,327 +3,178 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VoiceShield AI V2 — Advanced Audio Forensics & Authenticity Workspace</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="VoiceShield V2 — Multilingual acoustic forensics and AI-generated voice detection powered by WavLM embeddings and spectral analysis.">
+<title>VoiceShield V2 — Acoustic Voice Authenticity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 (function () {
   try {
     var saved = localStorage.getItem('voiceshield-theme');
-    var dark = saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   } catch (e) {}
 })();
 </script>
 <style>
+/* ==========================================================================
+   VoiceShield V2 Design System
+   Precision Apple / Linear / Stripe / ElevenLabs-inspired tokens
+   ========================================================================== */
 :root {
+  /* Light Theme */
   --bg: #F9FAFB;
   --surface: #FFFFFF;
-  --surface-2: #F3F4F6;
-  --text: #06141B;
-  --text-2: #4A5C6A;
-  --border: #E5E7EB;
-  --border-strong: #9BA8AB;
-  --accent: #2563EB;
-  --accent-hover: #1D4ED8;
-  --accent-soft: #EFF6FF;
+  --surface-subtle: #F2F4F7;
+  --surface-hover: #EBEEF2;
+  --header-bg: rgba(249, 250, 251, 0.82);
+
+  --text-primary: #06141B;
+  --text-secondary: #253745;
+  --text-muted: #5A6B78;
+  --text-faint: #7B8B96;
+
+  --border: rgba(6, 20, 27, 0.09);
+  --border-strong: rgba(6, 20, 27, 0.18);
+  --divider: rgba(6, 20, 27, 0.06);
+
+  /* Accent (restrained precision blue) */
+  --accent: #1D63ED;
+  --accent-hover: #1552C9;
+  --accent-soft: rgba(29, 99, 237, 0.08);
+  --accent-border: rgba(29, 99, 237, 0.22);
   --accent-text: #FFFFFF;
-  --shadow: 0 1px 3px rgba(6, 20, 27, 0.05);
-  --ok: #059669;
-  --ok-bg: #ECFDF5;
-  --warn: #D97706;
-  --warn-bg: #FFFBEB;
-  --danger: #DC2626;
-  --danger-bg: #FEF2F2;
-  --danger-solid: #DC2626;
-  --ring-track: #E5E7EB;
-  --bar-track: #E5E7EB;
-  --dot-pending: #9BA8AB;
-  --focus: #2563EB;
-  --header-bg: rgba(249, 250, 251, 0.92);
-  --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --mono: 'JetBrains Mono', monospace;
+
+  /* Semantic */
+  --emerald: #059669;
+  --emerald-soft: rgba(5, 150, 105, 0.09);
+  --emerald-border: rgba(5, 150, 105, 0.24);
+
+  --crimson: #DC2626;
+  --crimson-soft: rgba(220, 38, 38, 0.08);
+  --crimson-border: rgba(220, 38, 38, 0.22);
+
+  --amber: #D97706;
+  --amber-soft: rgba(217, 119, 6, 0.09);
+  --amber-border: rgba(217, 119, 6, 0.24);
+
+  --wave-idle: rgba(29, 99, 237, 0.28);
+  --wave-active: #1D63ED;
+  --track: #E6EBF0;
+
+  --shadow-xs: 0 1px 2px rgba(6, 20, 27, 0.04);
+  --shadow-sm: 0 1px 3px rgba(6, 20, 27, 0.05), 0 4px 12px rgba(6, 20, 27, 0.03);
+  --shadow-md: 0 4px 20px rgba(6, 20, 27, 0.06);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-pill: 9999px;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
   color-scheme: light;
 }
 
 [data-theme="dark"] {
   --bg: #06141B;
   --surface: #11212D;
-  --surface-2: #1A2D3C;
-  --text: #CCD0CF;
-  --text-2: #9BA8AB;
-  --border: #253745;
-  --border-strong: #4A5C6A;
+  --surface-subtle: #162938;
+  --surface-hover: #1C3344;
+  --header-bg: rgba(6, 20, 27, 0.80);
+
+  --text-primary: #EEF2F5;
+  --text-secondary: #B8C5CE;
+  --text-muted: #8295A3;
+  --text-faint: #5D717F;
+
+  --border: rgba(238, 242, 245, 0.09);
+  --border-strong: rgba(238, 242, 245, 0.18);
+  --divider: rgba(238, 242, 245, 0.06);
+
   --accent: #3B82F6;
-  --accent-hover: #60A5FA;
-  --accent-soft: rgba(59, 130, 246, 0.15);
-  --accent-text: #06141B;
-  --shadow: none;
-  --ok: #34D399;
-  --ok-bg: rgba(52, 211, 153, 0.12);
-  --warn: #FBBF24;
-  --warn-bg: rgba(251, 191, 36, 0.12);
-  --danger: #F87171;
-  --danger-bg: rgba(248, 113, 113, 0.12);
-  --danger-solid: #EF4444;
-  --ring-track: #253745;
-  --bar-track: #253745;
-  --dot-pending: #4A5C6A;
-  --focus: #60A5FA;
-  --header-bg: rgba(6, 20, 27, 0.92);
+  --accent-hover: #5B98F8;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-border: rgba(59, 130, 246, 0.30);
+  --accent-text: #FFFFFF;
+
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.12);
+  --emerald-border: rgba(52, 211, 153, 0.28);
+
+  --crimson: #F87171;
+  --crimson-soft: rgba(248, 113, 113, 0.12);
+  --crimson-border: rgba(248, 113, 113, 0.28);
+
+  --amber: #FBBF24;
+  --amber-soft: rgba(251, 191, 36, 0.12);
+  --amber-border: rgba(251, 191, 36, 0.28);
+
+  --wave-idle: rgba(96, 165, 250, 0.30);
+  --wave-active: #60A5FA;
+  --track: #1C3140;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.32);
+
   color-scheme: dark;
 }
 
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+/* ==========================================================================
+   Base & Reset
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font);
-  font-size: 16px;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-}
-
-button, input, select { font-family: inherit; }
-button { cursor: pointer; }
-button svg { pointer-events: none; display: block; }
-:focus { outline: none; }
-:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: var(--header-bg);
-  border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(10px);
-}
-
-.header-inner, .page, .footer-inner {
-  width: min(1080px, calc(100% - 32px));
-  margin: 0 auto;
-}
-
-.header-inner {
-  min-height: 70px;
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-  padding: 12px 0;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--text);
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 18px;
-}
-
-.brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--accent-text);
-  display: grid;
-  place-items: center;
-  font-size: 16px;
-}
-
-.brand-name span {
-  color: var(--text-2);
-  font-weight: 500;
-  font-size: 13px;
-  margin-left: 6px;
-}
-
-.header-tools {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.lang-switch {
-  display: flex;
-  padding: 3px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--surface);
-}
-
-.lang-btn {
-  border: 0;
-  background: transparent;
-  color: var(--text-2);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 6px;
-}
-
-.lang-btn.active {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.theme-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  display: grid;
-  place-items: center;
-}
-
-.theme-btn:hover, .lang-btn:hover {
-  border-color: var(--border-strong);
-}
-
-.icon-sun, .icon-moon { display: none; }
-[data-theme="light"] .icon-sun, [data-theme="dark"] .icon-moon { display: block; }
-
-.api-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text-2);
-  font-size: 13px;
-  font-weight: 500;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 6px 12px;
-  border-radius: 8px;
-}
-
-.status-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ok);
-  flex: 0 0 auto;
-}
-.status-dot.pending { background: var(--dot-pending); }
-.status-dot.offline { background: var(--danger-solid); }
-
-.page { padding: 32px 0 48px; }
-
-.hero {
-  text-align: center;
-  margin: 0 auto 28px;
-  max-width: 42rem;
-}
-
-.kicker {
-  margin: 0 0 8px;
-  color: var(--accent);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-h1 {
-  margin: 0 0 12px;
-  font-size: clamp(32px, 4.5vw, 44px);
-  line-height: 1.15;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.lede {
-  margin: 0 auto;
-  max-width: 38rem;
-  color: var(--text-2);
-  font-size: 16px;
-  line-height: 1.6;
-}
-
-.privacy {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  margin: 0 0 24px;
-  padding: 14px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: var(--text-2);
-  font-size: 15px;
-  line-height: 1.5;
-}
-.privacy svg { flex: 0 0 auto; margin-top: 2px; color: var(--accent); }
-.privacy strong { color: var(--text); font-weight: 600; }
-
-.error-banner {
-  margin: 0 0 20px;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--danger);
-  background: var(--danger-bg);
-  color: var(--danger);
-  font-size: 15px;
-}
-.error-banner[hidden] { display: none; }
-
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-.card, .results, .loading {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-}
-
-.card {
-  padding: 24px;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-}
-.card:hover { border-color: var(--border-strong); }
-
-.card-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-  margin-bottom: 16px;
 }
 
-.card h2 {
-  margin: 0 0 6px;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+svg { display: block; flex-shrink: 0; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus { outline: none; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
-.card p {
-  margin: 0 0 20px;
-  color: var(--text-2);
-  font-size: 15px;
-  line-height: 1.5;
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-.file-input {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -331,752 +182,3071 @@ h1 {
   margin: -1px;
   overflow: hidden;
   clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
   border: 0;
 }
 
+.container {
+  width: min(1040px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Subtle ambient top wash (very restrained) */
+.ambient-bg {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 420px;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(60% 80% at 50% -10%, var(--accent-soft), transparent 72%);
+}
+
+/* ==========================================================================
+   Header / Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+}
+
+.header-inner {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.brand:hover { text-decoration: none; }
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: var(--text-primary);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-xs);
+}
+[data-theme="dark"] .brand-mark {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+
+.brand-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.01em;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+  text-decoration: none;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  flex-shrink: 0;
+}
+.status-dot.online {
+  background: var(--emerald);
+  box-shadow: 0 0 0 3px var(--emerald-soft);
+}
+.status-dot.degraded {
+  background: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+.status-dot.offline {
+  background: var(--crimson);
+  box-shadow: 0 0 0 3px var(--crimson-soft);
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+}
+
+.lang-btn {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.lang-btn.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+  background: var(--surface-subtle);
+}
+
+.icon-sun, .icon-moon { display: none; }
+[data-theme="light"] .icon-sun { display: block; }
+[data-theme="dark"] .icon-moon { display: block; }
+
+.mobile-menu-btn {
+  display: none;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 12px 0;
+}
+.mobile-drawer.open {
+  display: block;
+}
+.mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-drawer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mobile-drawer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--divider);
+}
+
+/* ==========================================================================
+   Main Layout & Hero
+   ========================================================================== */
+main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 40px 0 64px;
+}
+
+.hero {
+  max-width: 640px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow-xs);
+}
+.eyebrow-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.16;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero p {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* Error Banner */
+.alert-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 auto 16px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--crimson-border);
+  background: var(--crimson-soft);
+  color: var(--crimson);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.alert-banner[hidden] { display: none; }
+.alert-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+.alert-content svg { margin-top: 1px; }
+.alert-dismiss {
+  color: var(--crimson);
+  opacity: 0.72;
+  padding: 2px;
+  border-radius: 4px;
+}
+.alert-dismiss:hover { opacity: 1; }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 8px;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text);
-  font-size: 15px;
-  font-weight: 600;
-  transition: all 0.15s ease;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
 }
-.btn:hover { border-color: var(--border-strong); background: var(--surface-2); }
-.btn:active { transform: translateY(1px); }
-.btn-primary { border-color: transparent; background: var(--accent); color: var(--accent-text); }
-.btn-primary:hover { background: var(--accent-hover); border-color: transparent; }
-.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-.btn-record-active, .btn-record-active:hover { background: var(--danger-solid); border-color: transparent; color: #fff; }
-
-.preview {
-  display: none;
-  margin-top: 16px;
-  gap: 12px;
-  flex-direction: column;
+.btn:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
 }
-.preview audio { width: 100%; height: 40px; border-radius: 6px; }
-.preview-info { color: var(--text-2); font-size: 14px; font-family: var(--mono); overflow-wrap: anywhere; }
-
-.loading {
-  display: none;
-  margin-top: 20px;
-  padding: 24px;
-}
-.loading h3 { margin: 0 0 12px; font-size: 16px; font-weight: 600; }
-.progress-track { height: 6px; background: var(--bar-track); border-radius: 99px; overflow: hidden; }
-.progress-bar-fill { width: 0; height: 100%; background: var(--accent); border-radius: inherit; }
-.loading p { margin: 12px 0 0; color: var(--text-2); font-size: 14px; }
-
-.results {
-  display: none;
-  margin-top: 20px;
-  padding: 28px;
-}
-.results.show { display: block; animation: reveal 0.3s ease; }
-@keyframes reveal { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-
-.score-layout {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 32px;
-  align-items: center;
+.btn:active:not(:disabled) {
+  transform: translateY(0.5px);
 }
 
-.progress-circle { width: 160px; height: 160px; position: relative; }
-.progress-circle svg { width: 100%; height: 100%; transform: rotate(-90deg); }
-.progress-bg { fill: none; stroke: var(--ring-track); stroke-width: 10; }
-.progress-fill { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 565; stroke-dashoffset: 565; }
-.progress-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-.risk-score { font-size: 36px; font-weight: 700; font-family: var(--mono); line-height: 1; }
-.risk-label { margin-top: 6px; color: var(--text-2); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.btn-primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--accent-text);
+  box-shadow: 0 1px 2px rgba(29, 99, 237, 0.25);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: transparent;
+}
 
-.verdict-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
-.chip { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 600; background: var(--surface-2); color: var(--text); }
-.chip.human { background: var(--ok-bg); color: var(--ok); }
-.chip.uncertain { background: var(--warn-bg); color: var(--warn); }
-.chip.ai { background: var(--danger-bg); color: var(--danger); }
+.btn-danger {
+  background: var(--crimson);
+  border-color: transparent;
+  color: #FFFFFF;
+}
+.btn-danger:hover:not(:disabled) {
+  filter: brightness(0.94);
+  border-color: transparent;
+}
 
-.verdict-title { margin: 0 0 8px; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
-.verdict-text { margin: 0; color: var(--text-2); font-size: 16px; line-height: 1.5; }
+.btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface-subtle);
+  border-color: transparent;
+  color: var(--text-primary);
+}
 
-.meta {
+.btn-sm {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+.btn-lg {
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   Surface Cards & Primary Workspace
+   ========================================================================== */
+.surface-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.workspace-card {
+  overflow: hidden;
+}
+
+.workspace-toolbar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px 24px;
-  margin-top: 18px;
-  color: var(--text-2);
-  font-size: 15px;
-}
-.meta strong { color: var(--text); font-weight: 600; }
-.meta span { font-family: var(--mono); }
-
-.block { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.block-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 12px; }
-.block-head h3, .feedback h3, .block > h3 { margin: 0; font-size: 16px; font-weight: 600; }
-.block-head p, .muted { margin: 0; color: var(--text-2); font-size: 14px; }
-
-.timeline-strip { display: flex; gap: 4px; overflow-x: auto; padding-bottom: 4px; }
-.segment-block { flex: 1 0 16px; min-width: 16px; height: 40px; border: 0; border-radius: 6px; padding: 0; }
-.segment-info { margin-top: 10px; color: var(--text-2); font-size: 14px; font-family: var(--mono); }
-.transcript { margin: 10px 0 16px; color: var(--text); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
-
-.subscore-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.subscore-card { padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); min-width: 0; }
-.subscore-card.wide { grid-column: span 2; }
-.subscore-header { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
-.subscore-val { font-family: var(--mono); color: var(--text-2); }
-.subscore-bar { height: 6px; margin: 10px 0; background: var(--bar-track); border-radius: 99px; overflow: hidden; }
-.subscore-fill { width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
-.subscore-note { color: var(--text-2); font-size: 13.5px; line-height: 1.5; }
-
-.feedback { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
-.consent { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0; color: var(--text); font-size: 15px; }
-.consent input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
-.feedback-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.feedback-msg { min-height: 1.2em; margin-top: 10px; color: var(--accent); font-size: 14px; font-weight: 500; }
-
-.report-actions {
-  margin-top: 20px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
 }
 
-.disclaimer { color: var(--text-2); font-size: 14px; max-width: 48rem; line-height: 1.5; }
-.disclaimer strong { color: var(--text); }
+.segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
 
-.site-footer { border-top: 1px solid var(--border); padding: 24px 0 32px; margin-top: 40px; }
-.footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; color: var(--text-2); font-size: 14px; }
-.footer-brand { color: var(--text); font-weight: 700; }
-.footer-links { display: flex; gap: 16px; align-items: center; }
-.footer-links a { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); font-weight: 600; }
-.footer-links a:hover { color: var(--text); text-decoration: none; }
+.seg-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.seg-tab:hover {
+  color: var(--text-primary);
+}
+.seg-tab.active {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-xs);
+}
 
-@media (prefers-reduced-motion: no-preference) {
-  body, .site-header, .card, .results, .loading, .privacy, .btn, .theme-btn, .lang-switch, .subscore-card, .site-footer, .error-banner {
-    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+.workspace-limits {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.workspace-body {
+  padding: 20px;
+}
+
+.mode-panel { display: none; }
+.mode-panel.active { display: block; }
+
+/* Drop Zone */
+.dropzone {
+  position: relative;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  padding: 40px 24px;
+  text-align: center;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+  cursor: pointer;
+}
+.dropzone:hover,
+.dropzone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.dropzone-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-xs);
+}
+
+.dropzone-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.dropzone-subtitle {
+  margin: 0 0 18px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.dropzone-formats {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.format-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* Selected Audio Preview Panel */
+.audio-staging {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
+}
+.audio-staging.show {
+  display: flex;
+}
+
+.file-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.file-identity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.file-badge-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.file-meta-text {
+  min-width: 0;
+}
+
+.file-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-details {
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.file-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Waveform Canvas Player */
+.waveform-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.waveform-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 76px;
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.play-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-pill);
+  background: var(--text-primary);
+  color: var(--bg);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+.play-btn:hover { opacity: 0.9; }
+.play-btn:active { transform: scale(0.96); }
+
+.native-audio-fallback {
+  width: 100%;
+  height: 36px;
+}
+
+.time-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.scrubber-track {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+  cursor: pointer;
+}
+.scrubber-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.staging-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+
+.duration-hint {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.duration-hint.ok { color: var(--emerald); }
+.duration-hint.warn { color: var(--amber); }
+
+/* Live Recording Panel */
+.recorder-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 28px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  gap: 14px;
+}
+
+.recorder-visualizer {
+  width: 100%;
+  max-width: 560px;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.recorder-visualizer canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.recorder-timer {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.recorder-status {
+  font-size: 13px;
+  color: var(--text-muted);
+  min-height: 1.3em;
+}
+.recorder-status.recording { color: var(--crimson); }
+.recorder-status.ready { color: var(--emerald); }
+
+.rec-min-bar {
+  width: 100%;
+  max-width: 280px;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+.rec-min-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--amber);
+  transition: width 0.1s linear, background-color 0.2s ease;
+}
+.rec-min-fill.ready {
+  background: var(--emerald);
+}
+
+.rec-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.rec-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.rec-dot.pulsing {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Privacy Footnote Strip */
+.privacy-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 0 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+.privacy-strip svg { color: var(--emerald); }
+
+/* ==========================================================================
+   Analysis Loading State (Honest, non-fabricated)
+   ========================================================================== */
+.analysis-loading {
+  display: none;
+  margin-top: 20px;
+  padding: 28px 24px;
+}
+.analysis-loading.show {
+  display: block;
+}
+
+.loading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.loading-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: spin 0.75s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.loading-elapsed {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.indeterminate-track {
+  position: relative;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+.indeterminate-bar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+
+.loading-note {
+  margin: 12px 0 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Results Workspace
+   ========================================================================== */
+.results-section {
+  display: none;
+  margin-top: 24px;
+  flex-direction: column;
+  gap: 16px;
+}
+.results-section.show {
+  display: flex;
+  animation: fade-up 0.28s ease-out;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Verdict Hero Card */
+.verdict-card {
+  padding: 24px;
+}
+
+.verdict-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--divider);
+  flex-wrap: wrap;
+}
+
+.verdict-id-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+.badge.human {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+.badge.uncertain {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber);
+}
+.badge.ai {
+  background: var(--crimson-soft);
+  border-color: var(--crimson-border);
+  color: var(--crimson);
+}
+
+.verdict-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.verdict-main {
+  display: grid;
+  grid-template-columns: 148px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.gauge-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+}
+.gauge-wrap svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.gauge-track {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 9;
+}
+.gauge-fill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 9;
+  stroke-linecap: round;
+  stroke-dasharray: 402.12;
+  stroke-dashoffset: 402.12;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
+}
+.gauge-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.gauge-value {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+.gauge-label {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.verdict-heading {
+  margin: 8px 0 6px;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.verdict-summary {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  max-width: 600px;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 22px;
+  background: var(--divider);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.metric-cell {
+  background: var(--bg);
+  padding: 12px 14px;
+  min-width: 0;
+}
+.metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Section Card (Timeline / Subscores / Optional / Feedback) */
+.section-card {
+  padding: 20px 24px;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.section-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Segment Risk Timeline */
+.timeline-strip {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 4px 0 6px;
+}
+
+.segment-btn {
+  flex: 1 0 22px;
+  min-width: 22px;
+  height: 44px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+  position: relative;
+}
+.segment-btn:hover,
+.segment-btn.selected {
+  transform: translateY(-2px);
+  border-color: var(--text-primary);
+  z-index: 2;
+}
+
+.timeline-legend-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.segment-readout {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.legend-items {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.legend-swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+/* Explainability Sub-scores */
+.subscore-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.subscore-item {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  min-width: 0;
+}
+.subscore-item.wide {
+  grid-column: span 2;
+}
+
+.subscore-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.subscore-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+.subscore-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.subscore-track {
+  height: 5px;
+  margin: 10px 0 8px;
+  border-radius: var(--radius-pill);
+  background: var(--track);
+  overflow: hidden;
+}
+.subscore-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.subscore-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Optional Diagnostics / Transcript */
+.diagnostics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.transcript-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.diagnostic-note {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Feedback Section */
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.feedback-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 10px;
+}
+
+.field-control {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-primary);
+  font-size: 13px;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+  width: 100%;
+}
+.field-control:hover {
+  border-color: var(--border-strong);
+}
+.field-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.consent-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  cursor: pointer;
+}
+.consent-box input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.consent-text {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+.consent-text strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.feedback-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.feedback-status {
+  font-size: 12.5px;
+  min-height: 1.2em;
+}
+.feedback-status.ok { color: var(--emerald); }
+.feedback-status.err { color: var(--crimson); }
+
+.disclaimer-bar {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.disclaimer-bar svg { margin-top: 1px; color: var(--text-faint); }
+
+/* ==========================================================================
+   Methodology Strip (compact, non-cluttered)
+   ========================================================================== */
+.methodology-section {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--divider);
+}
+
+.methodology-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.methodology-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.methodology-head p {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spec-card {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.spec-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.spec-title {
+  margin: 0 0 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.spec-desc {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  padding: 18px 0;
+  margin-top: auto;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.footer-links a {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.footer-links a:hover {
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 960px) {
+  .metrics-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .progress-fill { transition: stroke-dashoffset 0.5s ease, stroke 0.2s ease; }
-  .subscore-fill, .progress-bar-fill { transition: width 0.4s ease, background-color 0.2s ease; }
+  .spec-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 800px) {
-  .grid, .score-layout, .subscore-grid { grid-template-columns: 1fr; }
-  .subscore-card.wide { grid-column: auto; }
-  .header-tools { margin-left: 0; width: 100%; }
-  .score-layout { justify-items: center; text-align: center; }
-  .verdict-row, .meta, .feedback-actions { justify-content: center; }
+@media (max-width: 760px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+  .header-nav,
+  .header-tools .status-pill,
+  .header-tools .lang-switch {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: grid;
+  }
+  main {
+    padding: 28px 0 48px;
+  }
+  .verdict-main {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 18px;
+  }
+  .verdict-summary {
+    margin-inline: auto;
+  }
+  .verdict-top {
+    justify-content: center;
+  }
+  .feedback-row {
+    grid-template-columns: 1fr;
+  }
 }
 
-@media (max-width: 640px) {
-  .header-inner, .page, .footer-inner { width: min(1080px, calc(100% - 24px)); }
-  h1 { font-size: 30px; }
+@media (max-width: 580px) {
+  .workspace-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .segmented {
+    width: 100%;
+  }
+  .seg-tab {
+    flex: 1;
+    justify-content: center;
+  }
+  .workspace-limits {
+    justify-content: center;
+  }
+  .workspace-body {
+    padding: 14px;
+  }
+  .dropzone {
+    padding: 30px 16px;
+  }
+  .subscore-grid {
+    grid-template-columns: 1fr;
+  }
+  .subscore-item.wide {
+    grid-column: auto;
+  }
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .verdict-card,
+  .section-card {
+    padding: 16px;
+  }
+  .staging-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .staging-footer .btn {
+    width: 100%;
+  }
+  .verdict-actions {
+    width: 100%;
+    justify-content: center;
+  }
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }
 </style>
 </head>
 <body>
+  <div class="ambient-bg" aria-hidden="true"></div>
 
+  <!-- Navigation Header -->
   <header class="site-header">
-    <div class="header-inner">
-      <a href="#" class="brand">
-        <div class="brand-mark">V</div>
-        <div class="brand-name">VoiceShield AI <span>V2 • SIH26104</span></div>
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VoiceShield V2 Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12v-2"/>
+            <path d="M12 14V8"/>
+            <path d="M15 12v-2"/>
+          </svg>
+        </span>
+        <span>VoiceShield</span>
+        <span class="brand-version">V2</span>
       </a>
+
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#analyze" class="nav-link" data-i18n="navAnalyze">Analyze</a>
+        <a href="#methodology" class="nav-link" data-i18n="navMethodology">Methodology</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-link" data-i18n="navApi">API Docs</a>
+      </nav>
+
       <div class="header-tools">
-        <div class="api-status" id="apiStatusIndicator" title="Checking inference backend status...">
-          <span class="status-dot pending" id="statusDot"></span>
-          <span id="statusText">Connecting...</span>
+        <div class="status-pill" id="apiStatusIndicator" role="status" aria-live="polite" title="Checking backend health and model readiness">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checking status…</span>
         </div>
-        <div class="lang-switch" id="langSwitch">
-          <button class="lang-btn active" data-lang="en">EN</button>
-          <button class="lang-btn" data-lang="hi">हिंदी</button>
+
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
         </div>
-        <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="container mobile-drawer-inner">
+        <div class="mobile-drawer-links">
+          <a href="#analyze" class="nav-link" data-i18n="navAnalyze">Analyze</a>
+          <a href="#methodology" class="nav-link" data-i18n="navMethodology">Methodology</a>
+          <a href="/docs" target="_blank" rel="noopener noreferrer" class="nav-link" data-i18n="navApi">API Docs</a>
+          <a href="/api/ready" target="_blank" rel="noopener noreferrer" class="nav-link" data-i18n="footerReady">Readiness</a>
+        </div>
+        <div class="mobile-drawer-controls">
+          <div class="status-pill">
+            <span class="status-dot" id="statusDotMobile"></span>
+            <span id="statusTextMobile">Checking status…</span>
+          </div>
+          <div class="lang-switch" role="group" aria-label="Language selector mobile">
+            <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="page">
-    <div class="hero">
-      <div class="kicker">Multilingual Deepfake & Synthetic Voice Defense</div>
-      <h1 id="heroTitle">Verify Voice Authenticity with Acoustic Intelligence</h1>
-      <p class="lede" id="heroLede">Upload or record audio to detect synthetic speech, cloned voices, and AI artifacts instantly with WavLM & spectral forensics.</p>
-    </div>
-
-    <div class="privacy">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <div id="privacyText"><strong>Privacy Assurance:</strong> No audio is retained beyond the analysis session unless explicit consent is provided via the feedback API.</div>
-    </div>
-
-    <div class="error-banner" id="errorBanner" hidden></div>
-
-    <div class="grid">
-      <!-- Card 1: Upload -->
-      <div class="card" id="dropZone">
-        <div class="card-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+  <main id="top">
+    <div class="container">
+      <!-- Hero -->
+      <section class="hero" id="analyze">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span id="heroEyebrow">SIH26104 · WavLM Acoustic Forensics</span>
         </div>
-        <h2 id="uploadTitle">Upload Audio File</h2>
-        <p id="uploadDesc">Drop WAV, MP3, M4A or FLAC audio here, or browse from your device.</p>
-        <input type="file" id="fileInput" class="file-input" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm">
-        <div style="margin-top: auto; width: 100%;">
-          <button class="btn btn-primary" id="browseBtn" style="width: 100%;">Browse Audio File</button>
+        <h1 id="heroTitle">Verify voice authenticity with acoustic precision.</h1>
+        <p id="heroLede">Upload a recording or capture live speech to detect synthetic voices, cloning artifacts, and segment-level anomalies using WavLM embeddings and spectral forensics.</p>
+      </section>
+
+      <!-- Error Banner -->
+      <div class="alert-banner" id="errorBanner" role="alert" hidden>
+        <div class="alert-content">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span id="errorBannerText"></span>
         </div>
-        <div class="preview" id="filePreview">
-          <audio id="audioPlayer" controls></audio>
-          <div class="preview-info" id="previewInfo"></div>
-          <button class="btn btn-primary" id="analyzeFileBtn" style="width: 100%; margin-top: 6px;">Run Forensics Analysis</button>
-        </div>
+        <button type="button" class="alert-dismiss" id="errorDismissBtn" aria-label="Dismiss error">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
       </div>
 
-      <!-- Card 2: Record -->
-      <div class="card">
-        <div class="card-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18.5V22M8 22h8"/></svg>
+      <!-- Primary Audio Analysis Workspace -->
+      <section class="surface-card workspace-card" aria-label="Audio analysis workspace">
+        <div class="workspace-toolbar">
+          <div class="segmented" role="tablist" aria-label="Input method">
+            <button type="button" class="seg-tab active" role="tab" id="tabUpload" aria-selected="true" aria-controls="panelUpload">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span id="tabUploadLabel">Upload Audio</span>
+            </button>
+            <button type="button" class="seg-tab" role="tab" id="tabRecord" aria-selected="false" aria-controls="panelRecord">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+              <span id="tabRecordLabel">Live Recording</span>
+            </button>
+          </div>
+          <div class="workspace-limits">
+            <span>5s–5min</span>
+            <span aria-hidden="true">·</span>
+            <span>Max 25 MB</span>
+            <span aria-hidden="true">·</span>
+            <span>16 kHz mono analysis</span>
+          </div>
         </div>
-        <h2 id="recordTitle">Record Live Speech</h2>
-        <p id="recordDesc">Record directly using your microphone for real-time acoustic inspection.</p>
-        <div style="margin-top: auto; width: 100%;">
-          <button class="btn" id="recordBtn" style="width: 100%;">Start Recording</button>
-          <div class="recording-requirement" id="recRequirement">Minimum duration: 5 seconds</div>
-          <div class="recording-progress" id="recProgressContainer" style="display:none;"><div id="recProgressBar"></div></div>
-        </div>
-        <div class="preview" id="recPreview">
-          <audio id="recAudioPlayer" controls></audio>
-          <div class="preview-info" id="recPreviewInfo"></div>
-          <button class="btn btn-primary" id="analyzeRecBtn" style="width: 100%; margin-top: 6px;">Run Forensics Analysis</button>
-        </div>
-      </div>
-    </div>
 
-    <!-- Loading State -->
-    <div class="loading" id="loadingState">
-      <h3 id="loadingTitle">Running Deep Acoustic Forensics...</h3>
-      <div class="progress-track">
-        <div class="progress-bar-fill" id="analysisProgressBar"></div>
-      </div>
-      <p id="loadingStep">Extracting WavLM embeddings and spectral features...</p>
-    </div>
+        <div class="workspace-body">
+          <!-- Mode 1: File Upload -->
+          <div class="mode-panel active" id="panelUpload" role="tabpanel" aria-labelledby="tabUpload">
+            <input type="file" id="fileInput" class="sr-only" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.webm">
 
-    <!-- Results Panel -->
-    <div class="results" id="resultsPanel">
-      <div class="score-layout">
-        <div class="progress-circle" id="progressCircle">
-          <svg viewBox="0 0 200 200">
-            <circle class="progress-bg" cx="100" cy="100" r="90"></circle>
-            <circle class="progress-fill" id="progressFill" cx="100" cy="100" r="90"></circle>
-          </svg>
-          <div class="progress-text">
-            <div class="risk-score" id="riskScoreVal">0%</div>
-            <div class="risk-label" id="riskScoreLabel">AI Synthetic</div>
+            <div class="dropzone" id="dropZone" tabindex="0" role="button" aria-label="Drop an audio file here or click to browse">
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12h2M6 8v8M10 4v16M14 9v6M18 6v12M22 12h-2"/>
+                </svg>
+              </div>
+              <p class="dropzone-title" id="uploadTitle">Drop an audio file to inspect</p>
+              <p class="dropzone-subtitle" id="uploadDesc">Supports English and Hindi speech recordings up to 25 MB.</p>
+              <button type="button" class="btn btn-primary" id="browseBtn">Browse File</button>
+              <div class="dropzone-formats" aria-label="Supported audio formats">
+                <span class="format-tag">WAV</span>
+                <span class="format-tag">MP3</span>
+                <span class="format-tag">M4A</span>
+                <span class="format-tag">FLAC</span>
+                <span class="format-tag">OGG</span>
+                <span class="format-tag">WEBM</span>
+              </div>
+            </div>
+
+            <div class="audio-staging" id="filePreview">
+              <div class="file-header">
+                <div class="file-identity">
+                  <div class="file-badge-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                  </div>
+                  <div class="file-meta-text">
+                    <div class="file-name" id="previewFileName">audio.wav</div>
+                    <div class="file-details" id="previewInfo"></div>
+                  </div>
+                </div>
+                <div class="file-actions">
+                  <button type="button" class="btn btn-sm" id="replaceFileBtn">Replace</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="removeFileBtn">Remove</button>
+                </div>
+              </div>
+
+              <div class="waveform-box">
+                <div class="waveform-canvas-wrap" id="fileWaveWrap">
+                  <canvas class="waveform-canvas" id="fileWaveCanvas" aria-label="Audio waveform preview"></canvas>
+                </div>
+                <div class="player-controls" id="fileCustomControls">
+                  <button type="button" class="play-btn" id="filePlayBtn" aria-label="Play or pause preview">
+                    <svg class="icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                    <svg class="icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                  </button>
+                  <span class="time-readout" id="fileCurrentTime">0:00</span>
+                  <div class="scrubber-track" id="fileScrubber" role="slider" aria-label="Audio seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    <div class="scrubber-fill" id="fileScrubberFill"></div>
+                  </div>
+                  <span class="time-readout" id="fileTotalTime">0:00</span>
+                </div>
+                <audio id="audioPlayer" class="native-audio-fallback" controls style="display:none"></audio>
+              </div>
+
+              <div class="staging-footer">
+                <div class="duration-hint" id="fileDurationHint">Ready for forensic inspection</div>
+                <button type="button" class="btn btn-primary btn-lg" id="analyzeFileBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span id="analyzeFileBtnText">Analyze Audio</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 2: Live Microphone Recording -->
+          <div class="mode-panel" id="panelRecord" role="tabpanel" aria-labelledby="tabRecord">
+            <div class="recorder-stage" id="recorderStage">
+              <div class="recorder-visualizer">
+                <canvas id="liveWaveCanvas" aria-label="Live microphone waveform"></canvas>
+              </div>
+              <div class="recorder-timer" id="recTimer">00:00.0</div>
+              <div class="recorder-status" id="recRequirement">Minimum 5 seconds of clear speech required</div>
+              <div class="rec-min-bar" aria-hidden="true">
+                <div class="rec-min-fill" id="recProgressBar"></div>
+              </div>
+              <div class="rec-controls">
+                <button type="button" class="btn btn-primary btn-lg" id="recordBtn">
+                  <span class="rec-dot" id="recDot" aria-hidden="true"></span>
+                  <span id="recordBtnText">Start Recording</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="audio-staging" id="recPreview" style="margin-top: 16px;">
+              <div class="file-header">
+                <div class="file-identity">
+                  <div class="file-badge-icon" aria-hidden="true">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                  </div>
+                  <div class="file-meta-text">
+                    <div class="file-name" id="recFileName">live_recording.webm</div>
+                    <div class="file-details" id="recPreviewInfo"></div>
+                  </div>
+                </div>
+                <div class="file-actions">
+                  <button type="button" class="btn btn-sm btn-ghost" id="discardRecBtn">Discard</button>
+                </div>
+              </div>
+
+              <div class="waveform-box">
+                <audio id="recAudioPlayer" class="native-audio-fallback" controls></audio>
+              </div>
+
+              <div class="staging-footer">
+                <div class="duration-hint ok" id="recReadyHint">Capture meets minimum duration requirement</div>
+                <button type="button" class="btn btn-primary btn-lg" id="analyzeRecBtn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <span id="analyzeRecBtnText">Analyze Recording</span>
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-        <div>
-          <div class="verdict-row">
-            <span class="chip" id="verdictChip">Verdict</span>
-            <span class="chip" id="langDetectedBadge">Detected: en</span>
-          </div>
-          <h2 class="verdict-title" id="verdictTitle">Analysis Complete</h2>
-          <p class="verdict-text" id="verdictText">Acoustic signatures evaluated successfully.</p>
-          <div class="meta">
-            <div>Confidence: <strong id="confVal">0%</strong></div>
-            <div>Duration: <span id="durVal">0s</span></div>
-            <div>Windows: <span id="segVal">0 windows</span></div>
-          </div>
-        </div>
+      </section>
+
+      <div class="privacy-strip">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span id="privacyText">No audio is retained beyond the analysis session unless explicit consent is provided via feedback.</span>
       </div>
 
-      <!-- Segment Timeline -->
-      <div class="block">
-        <div class="block-head">
-          <h3>Segment-by-Segment Risk Timeline</h3>
-          <p id="worstSegLabel">Worst Window: --%</p>
+      <!-- Loading State -->
+      <section class="surface-card analysis-loading" id="loadingState" role="status" aria-live="polite">
+        <div class="loading-row">
+          <div class="loading-title-wrap">
+            <span class="spinner" aria-hidden="true"></span>
+            <span class="loading-title" id="loadingTitle">Analyzing acoustic signatures…</span>
+          </div>
+          <span class="loading-elapsed" id="loadingElapsed">0.0s</span>
         </div>
-        <div class="timeline-strip" id="timelineStrip"></div>
-        <div class="segment-info" id="segmentInfoPill">Hover over any window above for detailed breakdown.</div>
-      </div>
+        <div class="indeterminate-track" aria-hidden="true">
+          <div class="indeterminate-bar"></div>
+        </div>
+        <p class="loading-note" id="loadingStep">Decoding to 16 kHz mono, removing silence, and running sliding-window WavLM inference on the server.</p>
+      </section>
 
-      <!-- Explainability Sub-scores -->
-      <div class="block">
-        <h3>Forensic Explainability Sub-Scores</h3>
-        <p class="muted" style="margin-bottom: 12px;">Multi-vector anomaly detection breakdown</p>
-        <div class="subscore-grid">
-          <div class="subscore-card">
-            <div class="subscore-header"><span>Spectral Artifacts</span><span class="subscore-val" id="subSpectralVal">0%</span></div>
-            <div class="subscore-bar"><div class="subscore-fill" id="subSpectralFill"></div></div>
-            <div class="subscore-note">High-frequency phase continuity and vocoder signatures.</div>
+      <!-- Results Workspace -->
+      <section class="results-section" id="resultsPanel" aria-label="Analysis results">
+        <!-- Verdict Summary Card -->
+        <div class="surface-card verdict-card">
+          <div class="verdict-top">
+            <div class="verdict-id-row">
+              <span class="badge" id="verdictChip">—</span>
+              <span class="badge" id="langDetectedBadge">Language: —</span>
+              <span class="badge mono" id="analysisIdBadge">ID: —</span>
+              <span class="badge mono" id="timestampBadge">—</span>
+            </div>
+            <div class="verdict-actions">
+              <button type="button" class="btn btn-sm" id="exportJsonBtn">Export JSON</button>
+              <button type="button" class="btn btn-sm btn-primary" id="exportHtmlBtn">Export HTML Report</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="newAnalysisBtn">New Analysis</button>
+            </div>
           </div>
-          <div class="subscore-card">
-            <div class="subscore-header"><span>Pitch Stability</span><span class="subscore-val" id="subPitchVal">0%</span></div>
-            <div class="subscore-bar"><div class="subscore-fill" id="subPitchFill"></div></div>
-            <div class="subscore-note">F0 micro-tremor and natural prosodic variation.</div>
-          </div>
-          <div class="subscore-card">
-            <div class="subscore-header"><span>Missing Breathing</span><span class="subscore-val" id="subBreathingVal">0%</span></div>
-            <div class="subscore-bar"><div class="subscore-fill" id="subBreathingFill"></div></div>
-            <div class="subscore-note">Inhalation pauses and respiratory acoustic cues.</div>
-          </div>
-          <div class="subscore-card">
-            <div class="subscore-header"><span>Formant Coherence</span><span class="subscore-val" id="subFormantVal">0%</span></div>
-            <div class="subscore-bar"><div class="subscore-fill" id="subFormantFill"></div></div>
-            <div class="subscore-note">Vocal tract resonance transitions and vowel space.</div>
-          </div>
-          <div class="subscore-card wide">
-            <div class="subscore-header"><span>Embedding Anomaly (WavLM)</span><span class="subscore-val" id="subAnomalyVal">0%</span></div>
-            <div class="subscore-bar"><div class="subscore-fill" id="subAnomalyFill"></div></div>
-            <div class="subscore-note">Self-supervised latent space distance from authentic human distribution.</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Transcript / Summary -->
-      <div class="block" id="transcriptBlock" style="display:none;">
-        <h3>Recognized Speech Transcript</h3>
-        <div class="transcript" id="transcriptText"></div>
-      </div>
+          <div class="verdict-main">
+            <div class="gauge-wrap" id="progressCircle">
+              <svg viewBox="0 0 148 148" aria-hidden="true">
+                <circle class="gauge-track" cx="74" cy="74" r="64"></circle>
+                <circle class="gauge-fill" id="progressFill" cx="74" cy="74" r="64"></circle>
+              </svg>
+              <div class="gauge-center">
+                <div class="gauge-value" id="riskScoreVal">—</div>
+                <div class="gauge-label" id="riskScoreLabel">AI Risk</div>
+              </div>
+            </div>
 
-      <!-- Feedback & Report Section -->
-      <div class="feedback">
-        <h3>Submit Classification Feedback</h3>
-        <p class="muted">Help improve our multi-modal detection models by reporting false classifications.</p>
-        <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px;">
-          <select id="correctLabelSelect" class="btn" style="background: var(--surface);">
-            <option value="human">Actual: Human Authentic</option>
-            <option value="ai">Actual: AI Generated / Cloned</option>
-          </select>
-          <input type="text" id="feedbackNotesInput" class="btn" placeholder="Optional notes (e.g., noisy environment, specific accent)..." style="flex: 1; min-width: 240px; background: var(--surface); text-align: left; padding: 0 14px;">
-        </div>
-        <label class="consent">
-          <input type="checkbox" id="consentCheckbox">
-          <span><strong>Explicit Consent:</strong> Allow storing this audio sample securely for model retraining and forensic audit quality improvement.</span>
-        </label>
-        <div class="feedback-actions">
-          <button class="btn" id="submitFeedbackBtn">Submit Feedback</button>
-        </div>
-        <div class="feedback-msg" id="feedbackMsg"></div>
+            <div>
+              <h2 class="verdict-heading" id="verdictTitle">—</h2>
+              <p class="verdict-summary" id="verdictText"></p>
+            </div>
+          </div>
 
-        <div class="report-actions">
-          <div class="disclaimer">
-            <strong>Forensic Export:</strong> Download official compliance report records in JSON or PDF-ready HTML format.
-          </div>
-          <div style="display: flex; gap: 10px;">
-            <button class="btn" onclick="exportReport('json')">Export JSON Report</button>
-            <button class="btn btn-primary" onclick="exportReport('html')">Export HTML Report</button>
+          <div class="metrics-grid">
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricConfidence">Confidence</div>
+              <div class="metric-value" id="confVal">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricAcoustic">Acoustic Risk</div>
+              <div class="metric-value" id="acousticRiskVal">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricProcessed">Processed / Raw</div>
+              <div class="metric-value" id="durVal">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricVoiced">Voiced Speech</div>
+              <div class="metric-value" id="voicedVal">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricSampleRate">Sample Rate</div>
+              <div class="metric-value" id="sampleRateVal">—</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-label" data-i18n="metricWindows">Windows</div>
+              <div class="metric-value" id="segVal">—</div>
+            </div>
           </div>
         </div>
-      </div>
+
+        <!-- Segment Timeline Card -->
+        <div class="surface-card section-card">
+          <div class="section-head">
+            <h3 class="section-title" id="timelineHeading">Segment-by-Segment Risk Timeline</h3>
+            <div class="section-meta">
+              <span id="worstSegLabel">Worst: —</span>
+              <span id="meanSegLabel">Mean: —</span>
+              <span id="rmsEnergyLabel">RMS: —</span>
+            </div>
+          </div>
+          <div class="timeline-strip" id="timelineStrip" role="list" aria-label="Risk scores by 4-second window"></div>
+          <div class="timeline-legend-bar">
+            <div class="segment-readout" id="segmentInfoPill">Hover or click any window above to inspect its timestamp and risk score.</div>
+            <div class="legend-items" aria-hidden="true">
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--emerald)"></span>≤38% Human</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--amber)"></span>39–61% Uncertain</span>
+              <span class="legend-item"><span class="legend-swatch" style="background:var(--crimson)"></span>≥62% AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Forensic Sub-scores Card -->
+        <div class="surface-card section-card">
+          <div class="section-head">
+            <h3 class="section-title" id="subscoresHeading">Forensic Indicators</h3>
+            <div class="section-meta" id="subscoresMeta">Mean across analyzed windows</div>
+          </div>
+          <div class="subscore-grid">
+            <div class="subscore-item">
+              <div class="subscore-top">
+                <span class="subscore-name" data-i18n="subSpectral">Spectral Artifacts</span>
+                <span class="subscore-val" id="subSpectralVal">—</span>
+              </div>
+              <div class="subscore-track"><div class="subscore-fill" id="subSpectralFill"></div></div>
+              <div class="subscore-desc" data-i18n="subSpectralDesc">High-frequency phase continuity and vocoder synthesis signatures.</div>
+            </div>
+            <div class="subscore-item">
+              <div class="subscore-top">
+                <span class="subscore-name" data-i18n="subPitch">Pitch Stability</span>
+                <span class="subscore-val" id="subPitchVal">—</span>
+              </div>
+              <div class="subscore-track"><div class="subscore-fill" id="subPitchFill"></div></div>
+              <div class="subscore-desc" data-i18n="subPitchDesc">Fundamental frequency (F0) micro-tremor and natural prosodic variation.</div>
+            </div>
+            <div class="subscore-item">
+              <div class="subscore-top">
+                <span class="subscore-name" data-i18n="subBreathing">Missing Breathing</span>
+                <span class="subscore-val" id="subBreathingVal">—</span>
+              </div>
+              <div class="subscore-track"><div class="subscore-fill" id="subBreathingFill"></div></div>
+              <div class="subscore-desc" data-i18n="subBreathingDesc">Presence of natural inhalation pauses and respiratory acoustic cues.</div>
+            </div>
+            <div class="subscore-item">
+              <div class="subscore-top">
+                <span class="subscore-name" data-i18n="subFormant">Formant Coherence</span>
+                <span class="subscore-val" id="subFormantVal">—</span>
+              </div>
+              <div class="subscore-track"><div class="subscore-fill" id="subFormantFill"></div></div>
+              <div class="subscore-desc" data-i18n="subFormantDesc">Vocal tract resonance transitions and natural vowel space continuity.</div>
+            </div>
+            <div class="subscore-item wide">
+              <div class="subscore-top">
+                <span class="subscore-name" data-i18n="subAnomaly">WavLM Embedding Anomaly</span>
+                <span class="subscore-val" id="subAnomalyVal">—</span>
+              </div>
+              <div class="subscore-track"><div class="subscore-fill" id="subAnomalyFill"></div></div>
+              <div class="subscore-desc" data-i18n="subAnomalyDesc">Self-supervised latent representation distance from authentic human speech distribution.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Speech / Secondary Diagnostics Card -->
+        <div class="surface-card section-card" id="diagnosticsCard" style="display:none;">
+          <div class="section-head">
+            <h3 class="section-title" id="diagnosticsHeading">Additional Diagnostics</h3>
+            <span class="badge mono" id="pretrainedRiskBadge" style="display:none;"></span>
+          </div>
+          <div class="diagnostics-grid">
+            <div id="transcriptWrap" style="display:none;">
+              <div class="metric-label" style="margin-bottom:6px;">
+                Recognized Transcript <span class="mono" id="transcriptLangLabel"></span>
+              </div>
+              <div class="transcript-box" id="transcriptText"></div>
+            </div>
+            <div class="diagnostic-note" id="speechStyleRow" style="display:none;">
+              <span id="speechStyleNote"></span>
+              <span class="badge mono" id="speechStyleBadge"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feedback & Consent Card -->
+        <div class="surface-card section-card">
+          <div class="section-head">
+            <h3 class="section-title" id="feedbackHeading">Report Classification Feedback</h3>
+            <span class="section-meta" data-i18n="feedbackMeta">Optional human review</span>
+          </div>
+          <form class="feedback-form" id="feedbackForm">
+            <div class="feedback-row">
+              <label for="correctLabelSelect" class="sr-only">Actual classification label</label>
+              <select id="correctLabelSelect" class="field-control">
+                <option value="0">Actual: Human Authentic</option>
+                <option value="1">Actual: AI-Generated / Cloned</option>
+              </select>
+              <label for="feedbackNotesInput" class="sr-only">Optional notes</label>
+              <input type="text" id="feedbackNotesInput" class="field-control" maxlength="4000" placeholder="Optional context (e.g., background noise, telephony codec, accent)…">
+            </div>
+
+            <label class="consent-box" for="consentCheckbox">
+              <input type="checkbox" id="consentCheckbox">
+              <span class="consent-text" id="consentLabel"><strong>Explicit Consent (Opt-In):</strong> Allow retaining this audio sample for hard-example evaluation and model quality improvement. Leave unchecked to submit label feedback without storing audio.</span>
+            </label>
+
+            <div class="feedback-footer">
+              <button type="submit" class="btn" id="submitFeedbackBtn">Submit Feedback</button>
+              <span class="feedback-status" id="feedbackMsg" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-bar" id="disclaimerBar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          <span id="disclaimerText">This tool provides a probabilistic risk assessment and is a decision-support aid, not forensic or legal proof.</span>
+        </div>
+      </section>
+
+      <!-- Compact Methodology Overview -->
+      <section class="methodology-section" id="methodology" aria-label="Detection methodology">
+        <div class="methodology-head">
+          <h2 id="methodTitle">How VoiceShield evaluates speech</h2>
+          <p id="methodSubtitle">Acoustic-first inference designed for reliability across languages and codecs</p>
+        </div>
+        <div class="spec-grid">
+          <div class="spec-card">
+            <div class="spec-label">01 / STANDARDIZE</div>
+            <h3 class="spec-title" id="spec1Title">16 kHz Mono & VAD</h3>
+            <p class="spec-desc" id="spec1Desc">Audio is decoded safely, resampled to 16 kHz mono, normalized, and checked for at least 5s total duration and 1.5s voiced speech.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-label">02 / WINDOW</div>
+            <h3 class="spec-title" id="spec2Title">Sliding-Window Forensics</h3>
+            <p class="spec-desc" id="spec2Desc">Overlapping 4.0s windows (2.0s hop) are scored independently using WavLM embeddings fused with acoustic indicators.</p>
+          </div>
+          <div class="spec-card">
+            <div class="spec-label">03 / AGGREGATE</div>
+            <h3 class="spec-title" id="spec3Title">Robust Risk Scoring</h3>
+            <p class="spec-desc" id="spec3Desc">Final risk blends 50% median and 50% mean window risk to resist brief noise spikes, with clear thresholds at 38% and 62%.</p>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="footer-brand">VoiceShield AI — SIH 2026 (SIH26104)</div>
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span>VoiceShield AI V2</span>
+        <span aria-hidden="true">·</span>
+        <span class="mono" style="font-size:11.5px;">SIH26104</span>
+      </div>
       <div class="footer-links">
-        <a href="/api/ready" target="_blank">Readiness Status</a>
-        <a href="/docs" target="_blank">API Docs</a>
+        <a href="/api/health" target="_blank" rel="noopener noreferrer">Health</a>
+        <a href="/api/ready" target="_blank" rel="noopener noreferrer" data-i18n="footerReady">Readiness</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer" data-i18n="navApi">API Docs</a>
       </div>
     </div>
   </footer>
 
 <script>
-const API_BASE = "";
-let currentAnalysisId = null;
-let currentLanguage = "en";
+(() => {
+  'use strict';
 
-// Theme Toggling
-const themeToggle = document.getElementById('themeToggle');
-themeToggle.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme') || 'light';
-  const next = current === 'light' ? 'dark' : 'light';
-  document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('voiceshield-theme', next); } catch (e) {}
-});
+  const API_BASE = '';
+  const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+  const MIN_DURATION_SECONDS = 5;
+  const MAX_DURATION_SECONDS = 300;
+  const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 64; // ~402.12
 
-// Language Switcher
-const langBtns = document.querySelectorAll('.lang-btn');
-langBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    langBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    currentLanguage = btn.getAttribute('data-lang');
-    updateUILanguage(currentLanguage);
-  });
-});
+  // Application state
+  let currentAnalysisId = null;
+  let currentLanguage = 'en';
+  let isAnalyzing = false;
+  let selectedFile = null;
+  let fileObjectUrl = null;
+  let fileDecodedBuffer = null;
+  let fileWaveformPeaks = null;
+  let recordedBlob = null;
+  let recObjectUrl = null;
+  let loadingTimer = null;
+  let loadingStartMs = 0;
 
-const UI_TEXT = {
-  en: {
-    heroTitle: "Verify Voice Authenticity with Acoustic Intelligence",
-    heroLede: "Upload or record audio to detect synthetic speech, cloned voices, and AI artifacts instantly with WavLM & spectral forensics.",
-    uploadTitle: "Upload Audio File",
-    uploadDesc: "Drop WAV, MP3, M4A or FLAC audio here, or browse from your device.",
-    browseBtn: "Browse Audio File",
-    recordTitle: "Record Live Speech",
-    recordDesc: "Record directly using your microphone for real-time acoustic inspection.",
-    recordBtn: "Start Recording",
-    runForensics: "Run Forensics Analysis"
-  },
-  hi: {
-    heroTitle: "ध्वनि प्रामाणिकता की जाँच करें (VoiceShield AI)",
-    heroLered: "WavLM और स्पेक्ट्रल forensics के साथ सिंथेटिक आवाज़, क्लोन आवाज़ और AI कलाकृतियों का तुरंत पता लगाने के लिए ऑडियो अपलोड या रिकॉर्ड करें।",
-    uploadTitle: "ऑडियो फ़ाइल अपलोड करें",
-    uploadDesc: "यहाँ WAV, MP3, M4A या FLAC ऑडियो छोड़ें, या अपने डिवाइस से चुनें।",
-    browseBtn: "ऑडियो फ़ाइल चुनें",
-    recordTitle: "लाइव भाषण रिकॉर्ड करें",
-    recordDesc: "वास्तविक समय के ध्वनी निरीक्षण के लिए सीधे अपने माइक्रोफ़ोन का उपयोग करके रिकॉर्ड करें।",
-    recordBtn: "रिकॉर्डिंग शुरू करें",
-    runForensics: "फोरेंसिक विश्लेषण चलाएं"
-  }
-};
+  // Recorder state
+  let mediaRecorder = null;
+  let mediaStream = null;
+  let recordedChunks = [];
+  let recordingStartTime = 0;
+  let recordingTimer = null;
+  let audioCtxLive = null;
+  let liveAnalyser = null;
+  let liveAnimId = null;
 
-function updateUILanguage(lang) {
-  const t = UI_TEXT[lang] || UI_TEXT.en;
-  document.getElementById('heroTitle').textContent = t.heroTitle;
-  document.getElementById('heroLede').textContent = t.heroLede;
-  document.getElementById('uploadTitle').textContent = t.uploadTitle;
-  document.getElementById('uploadDesc').textContent = t.uploadDesc;
-  document.getElementById('browseBtn').textContent = t.browseBtn;
-  document.getElementById('recordTitle').textContent = t.recordTitle;
-  document.getElementById('recordDesc').textContent = t.recordDesc;
-  document.getElementById('recordBtn').textContent = t.recordBtn;
-}
-
-// Health check
-async function checkBackendHealth() {
-  const dot = document.getElementById('statusDot');
-  const txt = document.getElementById('statusText');
-  try {
-    const res = await fetch(`${API_BASE}/api/health`);
-    if (!res.ok) throw new Error("Backend offline");
-    const data = await res.json();
-    dot.className = "status-dot";
-    txt.textContent = `Backend Online (${data.uptime_seconds}s uptime)`;
-  } catch (err) {
-    dot.className = "status-dot offline";
-    txt.textContent = "Backend Offline";
-    showError("Could not connect to VoiceShield AI backend. Ensure FastAPI server is running.");
-  }
-}
-checkBackendHealth();
-
-function showError(msg) {
-  const b = document.getElementById('errorBanner');
-  b.textContent = msg;
-  b.hidden = false;
-  setTimeout(() => { b.hidden = true; }, 8000);
-}
-
-// File Upload Handling
-const dropZone = document.getElementById('dropZone');
-const fileInput = document.getElementById('fileInput');
-const browseBtn = document.getElementById('browseBtn');
-const filePreview = document.getElementById('filePreview');
-const audioPlayer = document.getElementById('audioPlayer');
-const previewInfo = document.getElementById('previewInfo');
-const analyzeFileBtn = document.getElementById('analyzeFileBtn');
-let selectedFile = null;
-
-browseBtn.addEventListener('click', () => fileInput.click());
-fileInput.addEventListener('change', (e) => {
-  if (e.target.files.length) handleFile(e.target.files[0]);
-});
-
-dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; });
-dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = 'var(--border)'; });
-dropZone.addEventListener('drop', (e) => {
-  e.preventDefault();
-  dropZone.style.borderColor = 'var(--border)';
-  if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
-});
-
-function handleFile(file) {
-  selectedFile = file;
-  const url = URL.createObjectURL(file);
-  audioPlayer.src = url;
-  previewInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-  filePreview.style.display = 'flex';
-}
-
-analyzeFileBtn.addEventListener('click', () => {
-  if (selectedFile) sendAudioForAnalysis(selectedFile, `${API_BASE}/api/analyze`);
-});
-
-// Recording Handling
-const recordBtn = document.getElementById('recordBtn');
-const recPreview = document.getElementById('recPreview');
-const recAudioPlayer = document.getElementById('recAudioPlayer');
-const recPreviewInfo = document.getElementById('recPreviewInfo');
-const analyzeRecBtn = document.getElementById('analyzeRecBtn');
-const recRequirement = document.getElementById('recRequirement');
-const recProgressContainer = document.getElementById('recProgressContainer');
-const recProgressBar = document.getElementById('recProgressBar');
-
-let mediaRecorder = null;
-let recordedChunks = [];
-let recordingStartTime = 0;
-let recordingTimer = null;
-let recordedBlob = null;
-
-const VoiceShieldRecorder = {
-  minimumSeconds: 5,
-  selectMimeType() {
-    return ["audio/webm;codecs=opus", "audio/wav", "audio/mp4"].find(
-      type => window.MediaRecorder && MediaRecorder.isTypeSupported(type)
-    ) || "";
-  }
-};
-
-recordBtn.addEventListener('click', async () => {
-  if (!mediaRecorder || mediaRecorder.state === 'inactive') {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mimeType = VoiceShieldRecorder.selectMimeType();
-      mediaRecorder = new MediaRecorder(stream, mimeType ? { mimeType } : {});
-      recordedChunks = [];
-
-      mediaRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
-      };
-
-      mediaRecorder.onstop = () => {
-        const type = mediaRecorder.mimeType || 'audio/webm';
-        recordedBlob = new Blob(recordedChunks, { type });
-        const url = URL.createObjectURL(recordedBlob);
-        recAudioPlayer.src = url;
-        recPreviewInfo.textContent = `live_recording.${type.includes('wav') ? 'wav' : 'webm'} (${(recordedBlob.size / 1024).toFixed(1)} KB)`;
-        recPreview.style.display = 'flex';
-        stream.getTracks().forEach(track => track.stop());
-      };
-
-      mediaRecorder.start();
-      recordingStartTime = Date.now();
-      recordBtn.textContent = "Stop Recording";
-      recordBtn.classList.add('btn-record-active');
-      recProgressContainer.style.display = 'block';
-      recProgressBar.style.width = '0%';
-
-      recordingTimer = setInterval(() => {
-        const elapsed = (Date.now() - recordingStartTime) / 1000;
-        const pct = Math.min(100, (elapsed / VoiceShieldRecorder.minimumSeconds) * 100);
-        recProgressBar.style.width = pct + '%';
-        if (elapsed < VoiceShieldRecorder.minimumSeconds) {
-          recRequirement.textContent = `Recording... ${elapsed.toFixed(1)}s / 5s minimum`;
-          recRequirement.style.color = 'var(--warn)';
-        } else {
-          recRequirement.textContent = `Recording ready (${elapsed.toFixed(1)}s)`;
-          recRequirement.style.color = 'var(--ok)';
-        }
-      }, 100);
-
-    } catch (err) {
-      showError("Microphone access denied or not supported on this browser.");
+  // Localization
+  const I18N = {
+    en: {
+      navAnalyze: 'Analyze',
+      navMethodology: 'Methodology',
+      navApi: 'API Docs',
+      footerReady: 'Readiness',
+      heroEyebrow: 'SIH26104 · WavLM Acoustic Forensics',
+      heroTitle: 'Verify voice authenticity with acoustic precision.',
+      heroLede: 'Upload a recording or capture live speech to detect synthetic voices, cloning artifacts, and segment-level anomalies using WavLM embeddings and spectral forensics.',
+      tabUploadLabel: 'Upload Audio',
+      tabRecordLabel: 'Live Recording',
+      uploadTitle: 'Drop an audio file to inspect',
+      uploadDesc: 'Supports English and Hindi speech recordings up to 25 MB.',
+      browseBtn: 'Browse File',
+      analyzeFileBtnText: 'Analyze Audio',
+      analyzeRecBtnText: 'Analyze Recording',
+      recordBtnStart: 'Start Recording',
+      recordBtnStop: 'Stop Recording',
+      recMinHint: 'Minimum 5 seconds of clear speech required',
+      loadingTitle: 'Analyzing acoustic signatures…',
+      loadingStep: 'Decoding to 16 kHz mono, removing silence, and running sliding-window WavLM inference on the server.',
+      privacyDefault: 'No audio is retained beyond the analysis session unless explicit consent is provided via feedback.',
+      timelineHeading: 'Segment-by-Segment Risk Timeline',
+      subscoresHeading: 'Forensic Indicators',
+      subscoresMeta: 'Mean across analyzed windows',
+      subSpectral: 'Spectral Artifacts',
+      subSpectralDesc: 'High-frequency phase continuity and vocoder synthesis signatures.',
+      subPitch: 'Pitch Stability',
+      subPitchDesc: 'Fundamental frequency (F0) micro-tremor and natural prosodic variation.',
+      subBreathing: 'Missing Breathing',
+      subBreathingDesc: 'Presence of natural inhalation pauses and respiratory acoustic cues.',
+      subFormant: 'Formant Coherence',
+      subFormantDesc: 'Vocal tract resonance transitions and natural vowel space continuity.',
+      subAnomaly: 'WavLM Embedding Anomaly',
+      subAnomalyDesc: 'Self-supervised latent representation distance from authentic human speech distribution.',
+      metricConfidence: 'Confidence',
+      metricAcoustic: 'Acoustic Risk',
+      metricProcessed: 'Processed / Raw',
+      metricVoiced: 'Voiced Speech',
+      metricSampleRate: 'Sample Rate',
+      metricWindows: 'Windows',
+      feedbackHeading: 'Report Classification Feedback',
+      feedbackMeta: 'Optional human review',
+      submitFeedbackBtn: 'Submit Feedback',
+      methodTitle: 'How VoiceShield evaluates speech',
+      methodSubtitle: 'Acoustic-first inference designed for reliability across languages and codecs',
+      spec1Title: '16 kHz Mono & VAD',
+      spec1Desc: 'Audio is decoded safely, resampled to 16 kHz mono, normalized, and checked for at least 5s total duration and 1.5s voiced speech.',
+      spec2Title: 'Sliding-Window Forensics',
+      spec2Desc: 'Overlapping 4.0s windows (2.0s hop) are scored independently using WavLM embeddings fused with acoustic indicators.',
+      spec3Title: 'Robust Risk Scoring',
+      spec3Desc: 'Final risk blends 50% median and 50% mean window risk to resist brief noise spikes, with clear thresholds at 38% and 62%.',
+      riskLabel: 'AI Risk'
+    },
+    hi: {
+      navAnalyze: 'विश्लेषण',
+      navMethodology: 'कार्यप्रणाली',
+      navApi: 'API दस्तावेज़',
+      footerReady: 'तैयारी स्थिति',
+      heroEyebrow: 'SIH26104 · WavLM ध्वनि फोरेंसिक',
+      heroTitle: 'ध्वनि की प्रामाणिकता की सटीक जाँच करें।',
+      heroLede: 'WavLM एम्बेडिंग और स्पेक्ट्रल फोरेंसिक का उपयोग करके सिंथेटिक आवाज़, क्लोन आवाज़ और AI विसंगतियों का पता लगाने के लिए ऑडियो अपलोड या रिकॉर्ड करें।',
+      tabUploadLabel: 'ऑडियो अपलोड',
+      tabRecordLabel: 'लाइव रिकॉर्डिंग',
+      uploadTitle: 'जाँच के लिए ऑडियो फ़ाइल यहाँ छोड़ें',
+      uploadDesc: '25 MB तक की अंग्रेजी और हिंदी रिकॉर्डिंग समर्थित हैं।',
+      browseBtn: 'फ़ाइल चुनें',
+      analyzeFileBtnText: 'ऑडियो विश्लेषण करें',
+      analyzeRecBtnText: 'रिकॉर्डिंग विश्लेषण करें',
+      recordBtnStart: 'रिकॉर्डिंग शुरू करें',
+      recordBtnStop: 'रिकॉर्डिंग रोकें',
+      recMinHint: 'कम से कम 5 सेकंड का स्पष्ट भाषण आवश्यक है',
+      loadingTitle: 'ध्वनि संकेतों का विश्लेषण हो रहा है…',
+      loadingStep: 'सर्वर पर 16 kHz मोनो डिकोडिंग, मौन हटाने और स्लाइडिंग-विंडो WavLM विश्लेषण चल रहा है।',
+      privacyDefault: 'फ़ीडबैक के माध्यम से स्पष्ट सहमति दिए बिना कोई भी ऑडियो विश्लेषण सत्र के बाद सुरक्षित नहीं रखा जाता।',
+      timelineHeading: 'खंड-दर-खंड जोखिम टाइमलाइन',
+      subscoresHeading: 'फोरेंसिक संकेतक',
+      subscoresMeta: 'विश्लेषित विंडो का औसत',
+      subSpectral: 'स्पेक्ट्रल कलाकृतियाँ',
+      subSpectralDesc: 'उच्च-आवृत्ति फ़ेज़ निरंतरता और वोकोडर संश्लेषण संकेत।',
+      subPitch: 'पिच स्थिरता',
+      subPitchDesc: 'मौलिक आवृत्ति (F0) सूक्ष्म-कंपन और स्वाभाविक उतार-चढ़ाव।',
+      subBreathing: 'श्वास संकेतों की कमी',
+      subBreathingDesc: 'स्वाभाविक श्वास विराम और ध्वनिक संकेत।',
+      subFormant: 'फ़ॉर्मेंट सामंजस्य',
+      subFormantDesc: 'स्वर पथ अनुनाद परिवर्तन और स्वर निरंतरता।',
+      subAnomaly: 'WavLM एम्बेडिंग विसंगति',
+      subAnomalyDesc: 'प्रामाणिक मानव आवाज़ वितरण से लेटेंट स्पेस की दूरी।',
+      metricConfidence: 'विश्वास स्तर',
+      metricAcoustic: 'ध्वनिक जोखिम',
+      metricProcessed: 'प्रोसेस्ड / मूल',
+      metricVoiced: 'स्वरित भाषण',
+      metricSampleRate: 'सैंपल दर',
+      metricWindows: 'विंडो',
+      feedbackHeading: 'वर्गीकरण फ़ीडबैक भेजें',
+      feedbackMeta: 'वैकल्पिक मानव समीक्षा',
+      submitFeedbackBtn: 'फ़ीडबैक भेजें',
+      methodTitle: 'VoiceShield आवाज़ का मूल्यांकन कैसे करता है',
+      methodSubtitle: 'विभिन्न भाषाओं और कोडेक्स में विश्वसनीय ध्वनि-आधारित जाँच',
+      spec1Title: '16 kHz मोनो और VAD',
+      spec1Desc: 'ऑडियो को 16 kHz मोनो में सुरक्षित रूप से डिकोड और सामान्यीकृत कर कम से कम 5 सेकंड की अवधि की जाँच की जाती है।',
+      spec2Title: 'स्लाइडिंग-विंडो फोरेंसिक',
+      spec2Desc: 'ओवरलैपिंग 4.0 सेकंड की विंडो को WavLM एम्बेडिंग और ध्वनिक संकेतकों के साथ अलग-अलग स्कोर किया जाता है।',
+      spec3Title: 'मजबूत जोखिम स्कोरिंग',
+      spec3Desc: 'अंतिम जोखिम 50% माध्यिका और 50% औसत को मिलाकर निकाला जाता है (सीमाएँ: 38% और 62%)।',
+      riskLabel: 'AI जोखिम'
     }
-  } else {
-    const elapsed = (Date.now() - recordingStartTime) / 1000;
-    if (elapsed < VoiceShieldRecorder.minimumSeconds) {
-      alert(`Please record for at least ${VoiceShieldRecorder.minimumSeconds} seconds for reliable forensic analysis.`);
+  };
+
+  // DOM helpers
+  const $ = (id) => document.getElementById(id);
+
+  // Format seconds to m:ss
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function formatTimerPrecise(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${s < 10 ? '0' : ''}${s.toFixed(1)}`;
+  }
+
+  function formatBytes(bytes) {
+    if (bytes >= 1024 * 1024) return `${(bytes / 1024 / 1024).toFixed(2)} MB`;
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+
+  function riskTone(score) {
+    if (score >= 62) return { cls: 'ai', color: 'var(--crimson)', label: 'AI Synthetic' };
+    if (score <= 38) return { cls: 'human', color: 'var(--emerald)', label: 'Human' };
+    return { cls: 'uncertain', color: 'var(--amber)', label: 'Uncertain' };
+  }
+
+  // Error banner
+  const errorBanner = $('errorBanner');
+  const errorBannerText = $('errorBannerText');
+  function showError(msg) {
+    errorBannerText.textContent = msg;
+    errorBanner.hidden = false;
+  }
+  function clearError() {
+    errorBanner.hidden = true;
+    errorBannerText.textContent = '';
+  }
+  $('errorDismissBtn').addEventListener('click', clearError);
+
+  // Theme toggle
+  $('themeToggle').addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
+    const next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('voiceshield-theme', next); } catch (e) {}
+    if (fileWaveformPeaks) drawStaticWaveform(fileWaveformPeaks, getFileProgress());
+  });
+
+  // Mobile menu
+  const mobileMenuBtn = $('mobileMenuBtn');
+  const mobileDrawer = $('mobileDrawer');
+  mobileMenuBtn.addEventListener('click', () => {
+    const isOpen = mobileDrawer.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileDrawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Language switcher (keeps desktop + mobile synced)
+  function applyLanguage(lang) {
+    currentLanguage = I18N[lang] ? lang : 'en';
+    const t = I18N[currentLanguage];
+    document.documentElement.lang = currentLanguage;
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.getAttribute('data-lang') === currentLanguage;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key]) el.textContent = t[key];
+    });
+
+    const idMap = {
+      heroEyebrow: t.heroEyebrow,
+      heroTitle: t.heroTitle,
+      heroLede: t.heroLede,
+      tabUploadLabel: t.tabUploadLabel,
+      tabRecordLabel: t.tabRecordLabel,
+      uploadTitle: t.uploadTitle,
+      uploadDesc: t.uploadDesc,
+      browseBtn: t.browseBtn,
+      analyzeFileBtnText: t.analyzeFileBtnText,
+      analyzeRecBtnText: t.analyzeRecBtnText,
+      loadingTitle: t.loadingTitle,
+      loadingStep: t.loadingStep,
+      timelineHeading: t.timelineHeading,
+      subscoresHeading: t.subscoresHeading,
+      subscoresMeta: t.subscoresMeta,
+      feedbackHeading: t.feedbackHeading,
+      submitFeedbackBtn: t.submitFeedbackBtn,
+      methodTitle: t.methodTitle,
+      methodSubtitle: t.methodSubtitle,
+      spec1Title: t.spec1Title,
+      spec1Desc: t.spec1Desc,
+      spec2Title: t.spec2Title,
+      spec2Desc: t.spec2Desc,
+      spec3Title: t.spec3Title,
+      spec3Desc: t.spec3Desc,
+      riskScoreLabel: t.riskLabel
+    };
+    Object.entries(idMap).forEach(([id, val]) => {
+      const el = $(id);
+      if (el && val) el.textContent = val;
+    });
+
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+      $('recordBtnText').textContent = t.recordBtnStart;
+      $('recRequirement').textContent = t.recMinHint;
+    } else {
+      $('recordBtnText').textContent = t.recordBtnStop;
+    }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang')));
+  });
+
+  // Segmented tabs (Upload / Live Recording)
+  const tabUpload = $('tabUpload');
+  const tabRecord = $('tabRecord');
+  const panelUpload = $('panelUpload');
+  const panelRecord = $('panelRecord');
+
+  function switchMode(mode) {
+    const isUpload = mode === 'upload';
+    tabUpload.classList.toggle('active', isUpload);
+    tabUpload.setAttribute('aria-selected', String(isUpload));
+    tabRecord.classList.toggle('active', !isUpload);
+    tabRecord.setAttribute('aria-selected', String(!isUpload));
+    panelUpload.classList.toggle('active', isUpload);
+    panelRecord.classList.toggle('active', !isUpload);
+    if (isUpload && fileWaveformPeaks) {
+      requestAnimationFrame(() => drawStaticWaveform(fileWaveformPeaks, getFileProgress()));
+    }
+  }
+  tabUpload.addEventListener('click', () => switchMode('upload'));
+  tabRecord.addEventListener('click', () => switchMode('record'));
+
+  // Health & Readiness Polling
+  function setStatusIndicator(state, label, tooltip) {
+    ['statusDot', 'statusDotMobile'].forEach(id => {
+      const el = $(id);
+      if (el) el.className = `status-dot ${state}`;
+    });
+    ['statusText', 'statusTextMobile'].forEach(id => {
+      const el = $(id);
+      if (el) el.textContent = label;
+    });
+    const container = $('apiStatusIndicator');
+    if (container && tooltip) container.title = tooltip;
+  }
+
+  async function checkBackendStatus() {
+    try {
+      const [healthRes, readyRes] = await Promise.all([
+        fetch(`${API_BASE}/api/health`),
+        fetch(`${API_BASE}/api/ready`)
+      ]);
+
+      if (!healthRes.ok) throw new Error('Health endpoint unavailable');
+      const health = await healthRes.json();
+
+      if (health.privacy_policy && currentLanguage === 'en') {
+        $('privacyText').textContent = health.privacy_policy;
+      }
+
+      if (readyRes.ok) {
+        const ready = await readyRes.json();
+        const details = `Model ready · Classifier: ${ready.classifier_loaded ? 'loaded' : 'no'} · WavLM: ${ready.wavlm_loaded ? 'loaded' : 'no'} · Uptime: ${health.uptime_seconds}s`;
+        setStatusIndicator('online', 'Model Ready', details);
+      } else {
+        setStatusIndicator('degraded', 'Backend Online · Loading', 'Server is reachable, but inference models are not ready yet.');
+      }
+    } catch (err) {
+      setStatusIndicator('offline', 'Backend Offline', 'Could not reach /api/health. Ensure the FastAPI server is running.');
+    }
+  }
+  checkBackendStatus();
+
+  // =========================================================================
+  // File Upload & Static Waveform Preview
+  // =========================================================================
+  const dropZone = $('dropZone');
+  const fileInput = $('fileInput');
+  const filePreview = $('filePreview');
+  const audioPlayer = $('audioPlayer');
+  const fileWaveCanvas = $('fileWaveCanvas');
+  const filePlayBtn = $('filePlayBtn');
+  const fileScrubber = $('fileScrubber');
+  const fileScrubberFill = $('fileScrubberFill');
+  const fileCurrentTime = $('fileCurrentTime');
+  const fileTotalTime = $('fileTotalTime');
+  const fileCustomControls = $('fileCustomControls');
+  const fileWaveWrap = $('fileWaveWrap');
+
+  $('browseBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.click();
+  });
+  $('replaceFileBtn').addEventListener('click', () => fileInput.click());
+  $('removeFileBtn').addEventListener('click', resetFileSelection);
+
+  dropZone.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fileInput.click();
+    }
+  });
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('dragover');
+  });
+  dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('dragover');
+    if (e.dataTransfer.files && e.dataTransfer.files.length) {
+      handleFileSelection(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files.length) {
+      handleFileSelection(e.target.files[0]);
+    }
+  });
+
+  function resetFileSelection() {
+    audioPlayer.pause();
+    audioPlayer.removeAttribute('src');
+    if (fileObjectUrl) {
+      URL.revokeObjectURL(fileObjectUrl);
+      fileObjectUrl = null;
+    }
+    selectedFile = null;
+    fileDecodedBuffer = null;
+    fileWaveformPeaks = null;
+    fileInput.value = '';
+    filePreview.classList.remove('show');
+    dropZone.style.display = 'block';
+    updatePlayIcon(false);
+    fileScrubberFill.style.width = '0%';
+    fileCurrentTime.textContent = '0:00';
+    fileTotalTime.textContent = '0:00';
+    clearError();
+  }
+
+  async function handleFileSelection(file) {
+    clearError();
+    if (!file) return;
+
+    if (file.size === 0) {
+      showError('The selected audio file is empty.');
       return;
     }
-    mediaRecorder.stop();
-    clearInterval(recordingTimer);
-    recordBtn.textContent = "Start Recording";
-    recordBtn.classList.remove('btn-record-active');
-    recProgressContainer.style.display = 'none';
-    recRequirement.textContent = "Minimum duration: 5 seconds";
-    recRequirement.style.color = 'inherit';
-  }
-});
-
-analyzeRecBtn.addEventListener('click', () => {
-  if (recordedBlob) {
-    const file = new File([recordedBlob], "live_recording.webm", { type: recordedBlob.type || "audio/webm" });
-    sendAudioForAnalysis(file, `${API_BASE}/api/record-analyze`);
-  }
-});
-
-// Send Audio for Analysis
-async function sendAudioForAnalysis(fileOrBlob, endpoint) {
-  const loading = document.getElementById('loadingState');
-  const results = document.getElementById('resultsPanel');
-  results.classList.remove('show');
-  loading.style.display = 'block';
-  loading.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  const fill = document.getElementById('analysisProgressBar');
-  fill.style.width = '30%';
-
-  const formData = new FormData();
-  formData.append('file', fileOrBlob);
-
-  try {
-    fill.style.width = '65%';
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      body: formData
-    });
-
-    if (!response.ok) {
-      const errJson = await response.json().catch(() => ({}));
-      throw new Error(errJson.detail || `Server returned error status ${response.status}`);
+    if (file.size > MAX_UPLOAD_BYTES) {
+      showError(`File too large (${formatBytes(file.size)}). Maximum allowed size is 25 MB.`);
+      return;
     }
 
-    fill.style.width = '100%';
-    const data = await response.json();
-    currentAnalysisId = data.analysis_id;
-    setTimeout(() => {
-      loading.style.display = 'none';
-      renderResults(data);
-    }, 300);
+    if (fileObjectUrl) URL.revokeObjectURL(fileObjectUrl);
+    selectedFile = file;
+    fileObjectUrl = URL.createObjectURL(file);
+    audioPlayer.src = fileObjectUrl;
 
-  } catch (err) {
-    loading.style.display = 'none';
-    showError(`Analysis failed: ${err.message}`);
+    $('previewFileName').textContent = file.name;
+    const ext = (file.name.split('.').pop() || 'audio').toUpperCase();
+    $('previewInfo').textContent = `${ext} · ${formatBytes(file.size)}`;
+    $('fileDurationHint').className = 'duration-hint';
+    $('fileDurationHint').textContent = 'Reading audio metadata…';
+
+    dropZone.style.display = 'none';
+    filePreview.classList.add('show');
+    fileWaveWrap.style.display = 'block';
+    fileCustomControls.style.display = 'flex';
+    audioPlayer.style.display = 'none';
+
+    // Try decoding waveform locally via Web Audio API
+    try {
+      const arrayBuf = await file.arrayBuffer();
+      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextCls) throw new Error('Web Audio unsupported');
+      const ctx = new AudioContextCls();
+      fileDecodedBuffer = await ctx.decodeAudioData(arrayBuf.slice(0));
+      ctx.close().catch(() => {});
+
+      const dur = fileDecodedBuffer.duration;
+      const sr = fileDecodedBuffer.sampleRate;
+      const ch = fileDecodedBuffer.numberOfChannels;
+      $('previewInfo').textContent = `${ext} · ${formatBytes(file.size)} · ${dur.toFixed(1)}s · ${(sr / 1000).toFixed(1)} kHz · ${ch === 1 ? 'Mono' : `${ch}ch`}`;
+      fileTotalTime.textContent = formatTime(dur);
+
+      updateDurationHint(dur);
+      fileWaveformPeaks = computePeaks(fileDecodedBuffer, 120);
+      drawStaticWaveform(fileWaveformPeaks, 0);
+    } catch (err) {
+      // Fallback to native HTML audio player if Web Audio cannot decode the codec
+      fileDecodedBuffer = null;
+      fileWaveformPeaks = null;
+      fileWaveWrap.style.display = 'none';
+      fileCustomControls.style.display = 'none';
+      audioPlayer.style.display = 'block';
+      $('fileDurationHint').textContent = 'Audio staged. Server will validate format and duration.';
+    }
   }
-}
 
-// Render Results
-function renderResults(data) {
-  const score = data.ai_risk_percent;
-  const confidence = data.confidence;
-  const verdict = data.verdict;
-
-  // Circular gauge
-  const circle = document.getElementById('progressCircle');
-  const fill = document.getElementById('progressFill');
-  const dashoffset = 565 - (565 * score) / 100;
-  fill.style.strokeDashoffset = dashoffset;
-  document.getElementById('riskScoreVal').textContent = `${score}%`;
-
-  circle.className = "progress-circle";
-  if (score >= 62) circle.classList.add('danger');
-  else if (score >= 38) circle.classList.add('warning');
-
-  // Verdict Chip & Text
-  const chip = document.getElementById('verdictChip');
-  chip.textContent = verdict.toUpperCase();
-  chip.className = "chip";
-  if (verdict.toLowerCase().includes('human') || score <= 38) chip.classList.add('human');
-  else if (verdict.toLowerCase().includes('ai') || score >= 62) chip.classList.add('ai');
-  else chip.classList.add('uncertain');
-
-  document.getElementById('langDetectedBadge').textContent = `Language: ${data.language_detected || 'en'}`;
-  document.getElementById('verdictTitle').textContent = verdict;
-  document.getElementById('verdictText').textContent = data.forensics_summary?.message || `Evaluated audio sample with ${confidence}% confidence score.`;
-
-  document.getElementById('confVal').textContent = `${confidence}%`;
-  document.getElementById('durVal').textContent = `${data.duration_seconds}s`;
-  document.getElementById('segVal').textContent = `${data.total_segments_analyzed} windows`;
-
-  // Segment Timeline
-  const strip = document.getElementById('timelineStrip');
-  strip.innerHTML = '';
-  document.getElementById('worstSegLabel').textContent = `Worst Window: ${data.forensics_summary?.worst_segment_risk || score}%`;
-
-  (data.segments || []).forEach((seg, idx) => {
-    const block = document.createElement('button');
-    block.className = 'segment-block';
-    if (seg.risk_percent >= 62) block.style.background = 'var(--danger-solid)';
-    else if (seg.risk_percent <= 38) block.style.background = 'var(--ok)';
-    else block.style.background = 'var(--warn)';
-
-    block.title = `Window #${idx + 1} [${seg.start_s}s - ${seg.end_s}s]: ${seg.risk_percent}% AI Risk`;
-    block.onmouseenter = () => {
-      document.getElementById('segmentInfoPill').textContent =
-        `Window #${idx + 1} • Time: ${seg.start_s}s to ${seg.end_s}s • Regional Risk: ${seg.risk_percent}% (${seg.risk_percent >= 62 ? 'AI Synthetic' : seg.risk_percent <= 38 ? 'Human' : 'Uncertain'})`;
-    };
-    strip.appendChild(block);
+  audioPlayer.addEventListener('loadedmetadata', () => {
+    if (!fileDecodedBuffer && Number.isFinite(audioPlayer.duration)) {
+      const dur = audioPlayer.duration;
+      const ext = (selectedFile?.name.split('.').pop() || 'audio').toUpperCase();
+      $('previewInfo').textContent = `${ext} · ${formatBytes(selectedFile?.size || 0)} · ${dur.toFixed(1)}s`;
+      fileTotalTime.textContent = formatTime(dur);
+      updateDurationHint(dur);
+    }
   });
 
-  // Explainability Subscores
-  const exp = data.explanation || {};
-  updateSubscore('subSpectralFill', 'subSpectralVal', exp.spectral_score || score);
-  updateSubscore('subPitchFill', 'subPitchVal', exp.pitch_stability_score || score);
-  updateSubscore('subBreathingFill', 'subBreathingVal', exp.missing_breathing_score || score);
-  updateSubscore('subFormantFill', 'subFormantVal', exp.formant_score || score);
-  updateSubscore('subAnomalyFill', 'subAnomalyVal', exp.embedding_anomaly_score || score);
-
-  // Transcript
-  const trBlock = document.getElementById('transcriptBlock');
-  if (data.transcript) {
-    document.getElementById('transcriptText').textContent = data.transcript;
-    trBlock.style.display = 'block';
-  } else {
-    trBlock.style.display = 'none';
+  function updateDurationHint(dur) {
+    const hint = $('fileDurationHint');
+    if (dur < MIN_DURATION_SECONDS) {
+      hint.className = 'duration-hint warn';
+      hint.textContent = `Duration (${dur.toFixed(1)}s) is under the 5s minimum required by the backend.`;
+    } else if (dur > MAX_DURATION_SECONDS) {
+      hint.className = 'duration-hint warn';
+      hint.textContent = `Duration (${dur.toFixed(1)}s) exceeds the 5-minute maximum allowed by the backend.`;
+    } else {
+      hint.className = 'duration-hint ok';
+      hint.textContent = 'Ready for forensic analysis';
+    }
   }
 
-  const results = document.getElementById('resultsPanel');
-  results.classList.add('show');
-  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-function updateSubscore(fillId, valId, value) {
-  const fill = document.getElementById(fillId);
-  document.getElementById(valId).textContent = value + '%';
-  if (value >= 62) fill.style.background = 'var(--danger-solid)';
-  else if (value <= 38) fill.style.background = 'var(--ok)';
-  else fill.style.background = 'var(--warn)';
-
-  setTimeout(() => { fill.style.width = value + '%'; }, 100);
-}
-
-// Feedback Submission
-const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
-submitFeedbackBtn.addEventListener('click', async () => {
-  if (!currentAnalysisId) {
-    alert("Please analyze an audio sample before submitting feedback.");
-    return;
+  function computePeaks(audioBuffer, barCount) {
+    const data = audioBuffer.getChannelData(0);
+    const step = Math.max(1, Math.floor(data.length / barCount));
+    const peaks = new Array(barCount);
+    let maxPeak = 0.001;
+    for (let i = 0; i < barCount; i++) {
+      let sum = 0;
+      const start = i * step;
+      const end = Math.min(data.length, start + step);
+      for (let j = start; j < end; j++) {
+        const val = Math.abs(data[j]);
+        if (val > sum) sum = val;
+      }
+      peaks[i] = sum;
+      if (sum > maxPeak) maxPeak = sum;
+    }
+    return peaks.map(p => Math.max(0.08, p / maxPeak));
   }
-  const correctLabel = document.getElementById('correctLabelSelect').value;
-  const userNotes = document.getElementById('feedbackNotesInput').value;
-  const consent = document.getElementById('consentCheckbox').checked;
-  const msgEl = document.getElementById('feedbackMsg');
 
-  try {
-    const res = await fetch(`${API_BASE}/api/feedback/report-error`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        analysis_id: currentAnalysisId,
-        correct_label: correctLabel,
-        user_notes: userNotes,
-        consent: consent
-      })
+  function getFileProgress() {
+    if (!audioPlayer.duration || !Number.isFinite(audioPlayer.duration)) return 0;
+    return Math.min(1, Math.max(0, audioPlayer.currentTime / audioPlayer.duration));
+  }
+
+  function drawStaticWaveform(peaks, progress) {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = fileWaveCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    fileWaveCanvas.width = Math.round(rect.width * dpr);
+    fileWaveCanvas.height = Math.round(rect.height * dpr);
+    const ctx = fileWaveCanvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const style = getComputedStyle(document.documentElement);
+    const activeColor = style.getPropertyValue('--wave-active').trim() || '#1D63ED';
+    const idleColor = style.getPropertyValue('--wave-idle').trim() || 'rgba(29,99,237,0.3)';
+
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    const n = peaks.length;
+    const gap = 2.5;
+    const barW = Math.max(2, (rect.width - gap * (n - 1)) / n);
+    const midY = rect.height / 2;
+    const maxH = rect.height * 0.86;
+
+    for (let i = 0; i < n; i++) {
+      const x = i * (barW + gap);
+      const h = Math.max(4, peaks[i] * maxH);
+      const y = midY - h / 2;
+      ctx.fillStyle = (i / n) <= progress ? activeColor : idleColor;
+      ctx.beginPath();
+      const r = Math.min(2, barW / 2);
+      ctx.roundRect ? ctx.roundRect(x, y, barW, h, r) : ctx.rect(x, y, barW, h);
+      ctx.fill();
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    if (fileWaveformPeaks && panelUpload.classList.contains('active')) {
+      drawStaticWaveform(fileWaveformPeaks, getFileProgress());
+    }
+  });
+
+  function updatePlayIcon(playing) {
+    filePlayBtn.querySelector('.icon-play').style.display = playing ? 'none' : 'block';
+    filePlayBtn.querySelector('.icon-pause').style.display = playing ? 'block' : 'none';
+  }
+
+  filePlayBtn.addEventListener('click', () => {
+    if (audioPlayer.paused) {
+      audioPlayer.play().catch(() => {});
+    } else {
+      audioPlayer.pause();
+    }
+  });
+  audioPlayer.addEventListener('play', () => updatePlayIcon(true));
+  audioPlayer.addEventListener('pause', () => updatePlayIcon(false));
+  audioPlayer.addEventListener('ended', () => updatePlayIcon(false));
+  audioPlayer.addEventListener('timeupdate', () => {
+    const prog = getFileProgress();
+    fileCurrentTime.textContent = formatTime(audioPlayer.currentTime);
+    fileScrubberFill.style.width = `${prog * 100}%`;
+    fileScrubber.setAttribute('aria-valuenow', String(Math.round(prog * 100)));
+    if (fileWaveformPeaks) drawStaticWaveform(fileWaveformPeaks, prog);
+  });
+
+  function seekFileAudio(ratio) {
+    if (!audioPlayer.duration || !Number.isFinite(audioPlayer.duration)) return;
+    audioPlayer.currentTime = Math.min(1, Math.max(0, ratio)) * audioPlayer.duration;
+  }
+  fileWaveCanvas.addEventListener('click', (e) => {
+    const rect = fileWaveCanvas.getBoundingClientRect();
+    seekFileAudio((e.clientX - rect.left) / rect.width);
+  });
+  fileScrubber.addEventListener('click', (e) => {
+    const rect = fileScrubber.getBoundingClientRect();
+    seekFileAudio((e.clientX - rect.left) / rect.width);
+  });
+  fileScrubber.addEventListener('keydown', (e) => {
+    if (!audioPlayer.duration) return;
+    if (e.key === 'ArrowRight') seekFileAudio(getFileProgress() + 0.05);
+    if (e.key === 'ArrowLeft') seekFileAudio(getFileProgress() - 0.05);
+  });
+
+  $('analyzeFileBtn').addEventListener('click', () => {
+    if (selectedFile && !isAnalyzing) {
+      sendAudioForAnalysis(selectedFile, `${API_BASE}/api/analyze`);
+    }
+  });
+
+  // =========================================================================
+  // Live Microphone Recording
+  // =========================================================================
+  const recordBtn = $('recordBtn');
+  const recDot = $('recDot');
+  const recTimer = $('recTimer');
+  const recRequirement = $('recRequirement');
+  const recProgressBar = $('recProgressBar');
+  const recPreview = $('recPreview');
+  const recAudioPlayer = $('recAudioPlayer');
+  const liveWaveCanvas = $('liveWaveCanvas');
+
+  function selectRecordingMimeType() {
+    const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/wav', 'audio/mp4'];
+    return candidates.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+  }
+
+  function drawLiveIdle() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = liveWaveCanvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    liveWaveCanvas.width = Math.round(rect.width * dpr);
+    liveWaveCanvas.height = Math.round(rect.height * dpr);
+    const ctx = liveWaveCanvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const color = getComputedStyle(document.documentElement).getPropertyValue('--border-strong').trim() || '#9BA8AB';
+    ctx.clearRect(0, 0, rect.width, rect.height);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(16, rect.height / 2);
+    ctx.lineTo(rect.width - 16, rect.height / 2);
+    ctx.stroke();
+  }
+
+  function startLiveVisualizer(stream) {
+    try {
+      const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+      audioCtxLive = new AudioContextCls();
+      const source = audioCtxLive.createMediaStreamSource(stream);
+      liveAnalyser = audioCtxLive.createAnalyser();
+      liveAnalyser.fftSize = 256;
+      source.connect(liveAnalyser);
+
+      const data = new Uint8Array(liveAnalyser.frequencyBinCount);
+      const render = () => {
+        if (!liveAnalyser) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rect = liveWaveCanvas.getBoundingClientRect();
+        if (rect.width && rect.height) {
+          liveWaveCanvas.width = Math.round(rect.width * dpr);
+          liveWaveCanvas.height = Math.round(rect.height * dpr);
+          const ctx = liveWaveCanvas.getContext('2d');
+          ctx.scale(dpr, dpr);
+          liveAnalyser.getByteTimeDomainData(data);
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#1D63ED';
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = accent;
+          ctx.beginPath();
+          const slice = rect.width / data.length;
+          for (let i = 0; i < data.length; i++) {
+            const v = data[i] / 128.0;
+            const y = (v * rect.height) / 2;
+            if (i === 0) ctx.moveTo(0, y);
+            else ctx.lineTo(i * slice, y);
+          }
+          ctx.stroke();
+        }
+        liveAnimId = requestAnimationFrame(render);
+      };
+      render();
+    } catch (e) {}
+  }
+
+  function stopLiveVisualizer() {
+    if (liveAnimId) cancelAnimationFrame(liveAnimId);
+    liveAnimId = null;
+    liveAnalyser = null;
+    if (audioCtxLive) {
+      audioCtxLive.close().catch(() => {});
+      audioCtxLive = null;
+    }
+    drawLiveIdle();
+  }
+
+  requestAnimationFrame(drawLiveIdle);
+
+  recordBtn.addEventListener('click', async () => {
+    clearError();
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showError('Microphone recording is not supported in this browser.');
+        return;
+      }
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeType = selectRecordingMimeType();
+        mediaRecorder = new MediaRecorder(mediaStream, mimeType ? { mimeType } : {});
+        recordedChunks = [];
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+        };
+
+        mediaRecorder.onstop = () => {
+          const type = mediaRecorder.mimeType || 'audio/webm';
+          const ext = type.includes('wav') ? 'wav' : type.includes('mp4') ? 'mp4' : 'webm';
+          recordedBlob = new Blob(recordedChunks, { type });
+          if (recObjectUrl) URL.revokeObjectURL(recObjectUrl);
+          recObjectUrl = URL.createObjectURL(recordedBlob);
+          recAudioPlayer.src = recObjectUrl;
+          const elapsed = ((Date.now() - recordingStartTime) / 1000).toFixed(1);
+          $('recFileName').textContent = `live_recording.${ext}`;
+          $('recPreviewInfo').textContent = `${ext.toUpperCase()} · ${formatBytes(recordedBlob.size)} · ${elapsed}s`;
+          recPreview.classList.add('show');
+          if (mediaStream) {
+            mediaStream.getTracks().forEach(track => track.stop());
+            mediaStream = null;
+          }
+          stopLiveVisualizer();
+        };
+
+        mediaRecorder.start();
+        recordingStartTime = Date.now();
+        recPreview.classList.remove('show');
+        recordBtn.classList.remove('btn-primary');
+        recordBtn.classList.add('btn-danger');
+        $('recordBtnText').textContent = I18N[currentLanguage].recordBtnStop;
+        recDot.classList.add('pulsing');
+        recRequirement.className = 'recorder-status recording';
+        recProgressBar.classList.remove('ready');
+        recProgressBar.style.width = '0%';
+        startLiveVisualizer(mediaStream);
+
+        recordingTimer = setInterval(() => {
+          const elapsed = (Date.now() - recordingStartTime) / 1000;
+          recTimer.textContent = formatTimerPrecise(elapsed);
+          const pct = Math.min(100, (elapsed / MIN_DURATION_SECONDS) * 100);
+          recProgressBar.style.width = `${pct}%`;
+          if (elapsed < MIN_DURATION_SECONDS) {
+            recRequirement.textContent = `Recording… ${elapsed.toFixed(1)}s / ${MIN_DURATION_SECONDS}s minimum`;
+          } else {
+            recRequirement.className = 'recorder-status ready';
+            recProgressBar.classList.add('ready');
+            recRequirement.textContent = `Minimum met (${elapsed.toFixed(1)}s) — click Stop when ready`;
+          }
+        }, 100);
+      } catch (err) {
+        showError('Microphone access was denied or unavailable.');
+      }
+    } else {
+      const elapsed = (Date.now() - recordingStartTime) / 1000;
+      if (elapsed < MIN_DURATION_SECONDS) {
+        showError(`Please record for at least ${MIN_DURATION_SECONDS} seconds (currently ${elapsed.toFixed(1)}s).`);
+        return;
+      }
+      mediaRecorder.stop();
+      clearInterval(recordingTimer);
+      recordBtn.classList.remove('btn-danger');
+      recordBtn.classList.add('btn-primary');
+      $('recordBtnText').textContent = I18N[currentLanguage].recordBtnStart;
+      recDot.classList.remove('pulsing');
+      recRequirement.className = 'recorder-status';
+      recRequirement.textContent = I18N[currentLanguage].recMinHint;
+      recProgressBar.style.width = '100%';
+    }
+  });
+
+  $('discardRecBtn').addEventListener('click', () => {
+    recAudioPlayer.pause();
+    recAudioPlayer.removeAttribute('src');
+    if (recObjectUrl) {
+      URL.revokeObjectURL(recObjectUrl);
+      recObjectUrl = null;
+    }
+    recordedBlob = null;
+    recPreview.classList.remove('show');
+    recTimer.textContent = '00:00.0';
+    recProgressBar.style.width = '0%';
+    recProgressBar.classList.remove('ready');
+  });
+
+  $('analyzeRecBtn').addEventListener('click', () => {
+    if (recordedBlob && !isAnalyzing) {
+      const ext = (recordedBlob.type || '').includes('wav') ? 'wav' : (recordedBlob.type || '').includes('mp4') ? 'mp4' : 'webm';
+      const file = new File([recordedBlob], `live_recording.${ext}`, { type: recordedBlob.type || 'audio/webm' });
+      sendAudioForAnalysis(file, `${API_BASE}/api/record-analyze`);
+    }
+  });
+
+  // =========================================================================
+  // Send Audio for Analysis (multipart/form-data)
+  // =========================================================================
+  function setControlsDisabled(disabled) {
+    ['analyzeFileBtn', 'analyzeRecBtn', 'browseBtn', 'replaceFileBtn', 'removeFileBtn', 'recordBtn', 'discardRecBtn'].forEach(id => {
+      const el = $(id);
+      if (el) el.disabled = disabled;
     });
-    if (!res.ok) throw new Error("Failed to submit feedback");
-    const json = await res.json();
-    msgEl.textContent = json.message || "Feedback recorded successfully. Thank you!";
-    msgEl.style.color = "var(--ok)";
-  } catch (err) {
-    msgEl.textContent = err.message;
-    msgEl.style.color = "var(--danger)";
   }
-});
 
-// Report Export
-function exportReport(format) {
-  if (!currentAnalysisId) {
-    alert("Please analyze an audio clip before exporting the report.");
-    return;
+  async function sendAudioForAnalysis(fileOrBlob, endpoint) {
+    if (isAnalyzing) return;
+    isAnalyzing = true;
+    clearError();
+    setControlsDisabled(true);
+
+    const loading = $('loadingState');
+    const results = $('resultsPanel');
+    results.classList.remove('show');
+    loading.classList.add('show');
+    loading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    loadingStartMs = Date.now();
+    $('loadingElapsed').textContent = '0.0s';
+    loadingTimer = setInterval(() => {
+      $('loadingElapsed').textContent = `${((Date.now() - loadingStartMs) / 1000).toFixed(1)}s`;
+    }, 100);
+
+    const formData = new FormData();
+    formData.append('file', fileOrBlob);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        body: formData
+      });
+
+      if (!response.ok) {
+        const errJson = await response.json().catch(() => ({}));
+        throw new Error(errJson.detail || `Server returned status ${response.status}`);
+      }
+
+      const data = await response.json();
+      currentAnalysisId = data.analysis_id || null;
+      renderResults(data);
+    } catch (err) {
+      showError(`Analysis failed: ${err.message}`);
+    } finally {
+      clearInterval(loadingTimer);
+      loading.classList.remove('show');
+      setControlsDisabled(false);
+      isAnalyzing = false;
+    }
   }
-  window.open(`${API_BASE}/api/report/export?analysis_id=${currentAnalysisId}&format=${format}`, '_blank');
-}
+
+  // =========================================================================
+  // Results Rendering (exact backend schema mapping, zero fabrication)
+  // =========================================================================
+  function renderResults(data) {
+    const score = Number.isFinite(data.ai_risk_percent) ? data.ai_risk_percent : null;
+    const confidence = Number.isFinite(data.confidence) ? data.confidence : null;
+    const verdict = data.verdict || 'Analysis Complete';
+    const tone = score !== null ? riskTone(score) : { cls: 'uncertain', color: 'var(--accent)', label: '—' };
+
+    // Circular gauge
+    const fill = $('progressFill');
+    fill.style.strokeDasharray = String(GAUGE_CIRCUMFERENCE);
+    fill.style.stroke = tone.color;
+    if (score !== null) {
+      const clamped = Math.max(0, Math.min(100, score));
+      const offset = GAUGE_CIRCUMFERENCE * (1 - clamped / 100);
+      requestAnimationFrame(() => { fill.style.strokeDashoffset = String(offset); });
+      $('riskScoreVal').textContent = `${score}%`;
+    } else {
+      fill.style.strokeDashoffset = String(GAUGE_CIRCUMFERENCE);
+      $('riskScoreVal').textContent = '—';
+    }
+
+    // Header badges
+    const chip = $('verdictChip');
+    chip.textContent = verdict;
+    chip.className = `badge ${tone.cls}`;
+
+    $('langDetectedBadge').textContent = `Language: ${data.language_detected || 'Unknown'}`;
+    $('analysisIdBadge').textContent = data.analysis_id ? `ID: ${data.analysis_id}` : 'ID: —';
+    if (data.timestamp) {
+      const dt = new Date(data.timestamp);
+      $('timestampBadge').textContent = Number.isNaN(dt.getTime())
+        ? data.timestamp
+        : dt.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+    } else {
+      $('timestampBadge').textContent = '—';
+    }
+
+    $('verdictTitle').textContent = verdict;
+    const summaryText = score !== null && confidence !== null
+      ? `Acoustic evaluation reports ${score}% AI risk with ${confidence}% confidence across ${data.total_segments_analyzed ?? '—'} sliding windows.`
+      : 'Acoustic evaluation completed.';
+    $('verdictText').textContent = summaryText;
+
+    // Metrics strip
+    $('confVal').textContent = confidence !== null ? `${confidence}%` : '—';
+    $('acousticRiskVal').textContent = Number.isFinite(data.acoustic_risk_percent) ? `${data.acoustic_risk_percent}%` : '—';
+    const procDur = Number.isFinite(data.duration_seconds) ? `${data.duration_seconds}s` : '—';
+    const rawDur = Number.isFinite(data.raw_duration_seconds) ? `${data.raw_duration_seconds}s` : null;
+    $('durVal').textContent = rawDur ? `${procDur} / ${rawDur}` : procDur;
+    $('voicedVal').textContent = Number.isFinite(data.voiced_seconds) ? `${data.voiced_seconds}s` : '—';
+    $('sampleRateVal').textContent = Number.isFinite(data.sample_rate) ? `${(data.sample_rate / 1000).toFixed(0)} kHz` : '—';
+    $('segVal').textContent = Number.isFinite(data.total_segments_analyzed) ? String(data.total_segments_analyzed) : '—';
+
+    // Segment timeline
+    const summary = data.forensics_summary || {};
+    $('worstSegLabel').textContent = Number.isFinite(summary.worst_segment_risk) ? `Worst: ${summary.worst_segment_risk}%` : 'Worst: —';
+    $('meanSegLabel').textContent = Number.isFinite(summary.mean_segment_risk) ? `Mean: ${summary.mean_segment_risk}%` : 'Mean: —';
+    $('rmsEnergyLabel').textContent = Number.isFinite(summary.rms_energy) ? `RMS: ${summary.rms_energy}` : 'RMS: —';
+
+    const strip = $('timelineStrip');
+    strip.innerHTML = '';
+    const segments = Array.isArray(data.segments) ? data.segments : [];
+    const readout = $('segmentInfoPill');
+    readout.textContent = segments.length
+      ? 'Hover or click any window above to inspect its timestamp and risk score.'
+      : 'No segment breakdown returned by the backend.';
+
+    segments.forEach((seg, idx) => {
+      const sTone = riskTone(seg.risk_percent);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'segment-btn';
+      btn.style.background = sTone.color;
+      btn.setAttribute('role', 'listitem');
+      const winNum = seg.segment_index ?? idx + 1;
+      btn.setAttribute('aria-label', `Window ${winNum}, ${seg.start_s}s to ${seg.end_s}s, ${seg.risk_percent}% AI risk`);
+      btn.title = `Window #${winNum} [${seg.start_s}s–${seg.end_s}s]: ${seg.risk_percent}%`;
+
+      const updateReadout = () => {
+        strip.querySelectorAll('.segment-btn.selected').forEach(el => el.classList.remove('selected'));
+        btn.classList.add('selected');
+        readout.textContent = `Window #${winNum} · ${seg.start_s}s – ${seg.end_s}s · Risk: ${seg.risk_percent}% (${sTone.label})`;
+      };
+      btn.addEventListener('mouseenter', updateReadout);
+      btn.addEventListener('focus', updateReadout);
+      btn.addEventListener('click', updateReadout);
+      strip.appendChild(btn);
+    });
+
+    // Forensic explainability subscores (no fabricated fallbacks!)
+    const exp = data.explanation || {};
+    updateSubscore('subSpectralFill', 'subSpectralVal', exp.spectral_score);
+    updateSubscore('subPitchFill', 'subPitchVal', exp.pitch_stability_score);
+    updateSubscore('subBreathingFill', 'subBreathingVal', exp.missing_breathing_score);
+    updateSubscore('subFormantFill', 'subFormantVal', exp.formant_score);
+    updateSubscore('subAnomalyFill', 'subAnomalyVal', exp.embedding_anomaly_score);
+
+    // Optional diagnostics (only show real fields when present)
+    const diagCard = $('diagnosticsCard');
+    const transcriptWrap = $('transcriptWrap');
+    const speechStyleRow = $('speechStyleRow');
+    const pretrainedBadge = $('pretrainedRiskBadge');
+
+    let showDiag = false;
+    if (data.pretrained_audio_risk !== null && data.pretrained_audio_risk !== undefined) {
+      pretrainedBadge.textContent = `Pretrained Anti-Spoof: ${data.pretrained_audio_risk}%`;
+      pretrainedBadge.style.display = 'inline-flex';
+      showDiag = true;
+    } else {
+      pretrainedBadge.style.display = 'none';
+    }
+
+    if (data.transcription && String(data.transcription).trim().length > 0) {
+      $('transcriptText').textContent = data.transcription;
+      $('transcriptLangLabel').textContent = data.transcription_language ? `(${data.transcription_language})` : '';
+      transcriptWrap.style.display = 'block';
+      showDiag = true;
+    } else {
+      transcriptWrap.style.display = 'none';
+    }
+
+    if (data.speech_style_note) {
+      $('speechStyleNote').textContent = data.speech_style_note;
+      $('speechStyleBadge').textContent = data.speech_style_risk !== null && data.speech_style_risk !== undefined
+        ? `Style Risk: ${data.speech_style_risk}%`
+        : (data.speech_style_status || 'info');
+      speechStyleRow.style.display = 'flex';
+      showDiag = true;
+    } else {
+      speechStyleRow.style.display = 'none';
+    }
+    diagCard.style.display = showDiag ? 'block' : 'none';
+
+    // Reset feedback state for new analysis
+    $('feedbackMsg').textContent = '';
+    $('feedbackMsg').className = 'feedback-status';
+    $('consentCheckbox').checked = false;
+    $('feedbackNotesInput').value = '';
+    if (score !== null && score >= 62) {
+      $('correctLabelSelect').value = '0';
+    } else {
+      $('correctLabelSelect').value = '1';
+    }
+
+    // Disclaimer
+    if (data.disclaimer) {
+      $('disclaimerText').textContent = data.disclaimer;
+    }
+
+    const panel = $('resultsPanel');
+    panel.classList.add('show');
+    panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function updateSubscore(fillId, valId, value) {
+    const fill = $(fillId);
+    const valEl = $(valId);
+    if (!Number.isFinite(value)) {
+      valEl.textContent = '—';
+      fill.style.width = '0%';
+      return;
+    }
+    const clamped = Math.max(0, Math.min(100, value));
+    valEl.textContent = `${value}%`;
+    fill.style.background = riskTone(value).color;
+    requestAnimationFrame(() => { fill.style.width = `${clamped}%`; });
+  }
+
+  // Export reports
+  function exportReport(format) {
+    if (!currentAnalysisId) {
+      showError('Please analyze an audio sample before exporting a report.');
+      return;
+    }
+    const url = `${API_BASE}/api/report/export?analysis_id=${encodeURIComponent(currentAnalysisId)}&format=${encodeURIComponent(format)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+  $('exportJsonBtn').addEventListener('click', () => exportReport('json'));
+  $('exportHtmlBtn').addEventListener('click', () => exportReport('html'));
+  $('newAnalysisBtn').addEventListener('click', () => {
+    $('resultsPanel').classList.remove('show');
+    $('analyze').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Feedback submission (correct_label MUST be integer 0 or 1 per backend schema)
+  $('feedbackForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msgEl = $('feedbackMsg');
+    if (!currentAnalysisId) {
+      msgEl.className = 'feedback-status err';
+      msgEl.textContent = 'Please analyze an audio sample before submitting feedback.';
+      return;
+    }
+
+    const submitBtn = $('submitFeedbackBtn');
+    const correctLabel = parseInt($('correctLabelSelect').value, 10);
+    const userNotes = $('feedbackNotesInput').value.trim();
+    const consent = Boolean($('consentCheckbox').checked);
+
+    submitBtn.disabled = true;
+    msgEl.className = 'feedback-status';
+    msgEl.textContent = 'Submitting feedback…';
+
+    try {
+      const res = await fetch(`${API_BASE}/api/feedback/report-error`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          analysis_id: currentAnalysisId,
+          correct_label: correctLabel,
+          user_notes: userNotes,
+          consent: consent
+        })
+      });
+
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.detail || `Request failed (${res.status})`);
+      }
+
+      const json = await res.json();
+      msgEl.className = 'feedback-status ok';
+      const entryInfo = json.entry_id ? ` (Ref: ${json.entry_id})` : '';
+      msgEl.textContent = `${json.message || 'Feedback recorded.'}${entryInfo}`;
+    } catch (err) {
+      msgEl.className = 'feedback-status err';
+      msgEl.textContent = err.message || 'Failed to submit feedback.';
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+})();
 </script>
 </body>
 </html>

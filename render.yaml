@@ -1,0 +1,41 @@
+# VoiceShield V2 - Render Deployment Configuration
+# https://render.com/docs/deploy-docker-file
+#
+# IMPORTANT: Requires a 2 GB instance (Starter plan minimum).
+# Free tier (512 MB) is insufficient - WavLM + classifier need ~900 MiB at runtime.
+
+services:
+  - type: web
+    name: voiceshield-api
+    runtime: docker
+    plan: starter  # 2 GB RAM minimum - free tier (512 MB) will OOM
+    region: oregon
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    dockerCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: VOICESHIELD_PROJECT_ROOT
+        value: "/app"
+      - key: VOICESHIELD_MODEL_DIR
+        value: "/app/model"
+      - key: VOICESHIELD_CLASSIFIER_PATH
+        value: "/app/model/weights/production_model.joblib"
+      - key: VOICESHIELD_WAVLM_MODEL_PATH
+        value: "/app/model_assets/wavlm-base-plus"
+      - key: VOICESHIELD_WAVLM_MODEL_ID
+        value: "microsoft/wavlm-base-plus"
+      - key: VOICESHIELD_WAVLM_REVISION
+        value: "b21194173c0af7e94822c1776d162e2659fd4761"
+      - key: VOICESHIELD_FEEDBACK_RETENTION_DAYS
+        value: "30"
+      - key: VOICESHIELD_MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: HF_HOME
+        value: "/app/model_assets"
+      - key: TRANSFORMERS_OFFLINE
+        value: "1"
+      - key: HF_HUB_OFFLINE
+        value: "1"
+      - key: PYTHONPATH
+        value: "/app/model:/app/backend"
