@@ -15,15 +15,27 @@ import numpy as np
 import scipy.signal as signal
 import librosa
 import torch
+from pathlib import Path
 from typing import Dict, Any, Tuple, Optional
+
+from core.config import get_settings
 
 _WAVLM_MODEL = None
 
-def get_wavlm_model():
+def get_wavlm_model(model_path: Optional[Path] = None):
+    """Load the provisioned WavLM snapshot without allowing network access."""
     global _WAVLM_MODEL
     if _WAVLM_MODEL is None:
         from transformers import WavLMModel
-        _WAVLM_MODEL = WavLMModel.from_pretrained('microsoft/wavlm-base-plus', local_files_only=True)
+        resolved_path = Path(model_path or get_settings().wavlm_model_path)
+        if not resolved_path.is_dir():
+            raise FileNotFoundError(
+                f"Provisioned WavLM model directory is missing: {resolved_path}. "
+                "Set VOICESHIELD_WAVLM_MODEL_PATH to a local model snapshot."
+            )
+        _WAVLM_MODEL = WavLMModel.from_pretrained(
+            str(resolved_path), local_files_only=True
+        )
         _WAVLM_MODEL.eval()
     return _WAVLM_MODEL
 

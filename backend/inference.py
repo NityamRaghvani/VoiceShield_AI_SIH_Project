@@ -12,7 +12,6 @@ Provides:
 7. Informational language identification (display only)
 """
 
-import os
 import sys
 import math
 import numpy as np
@@ -20,42 +19,63 @@ import librosa
 from pathlib import Path
 from typing import Dict, Any, List, Tuple
 import joblib
-from audio_processing import TARGET_SAMPLE_RATE, decode_audio_bytes, prepare_audio
 from text_analysis import get_text_analyzer
 from anti_spoof import get_pretrained_anti_spoof
+from core.config import get_settings
+from app.services.audio_service import decode_and_prepare
+from app.services.decision_service import aggregate_risk_scores, interpret_risk
 
 
-# Add model directory to sys.path to resolve unpickling dependencies
-MODEL_DIR = Path("C:/Users/nvr92/Desktop/SIH/model")
+# Add the configured model directory to sys.path to resolve joblib classes.
+SETTINGS = get_settings()
+MODEL_DIR = SETTINGS.model_dir
 if str(MODEL_DIR) not in sys.path:
     sys.path.insert(0, str(MODEL_DIR))
 
 from feature_extractor import extract_full_acoustic_vector, extract_fused_features, get_wavlm_model
 from classifier import CalibratedVoiceShieldModel
 
-WEIGHTS_PATH = MODEL_DIR / "weights" / "production_model.joblib"
+
+class ModelInitializationError(RuntimeError):
+    """Raised when required inference components cannot be initialized."""
+
+
+WEIGHTS_PATH = SETTINGS.classifier_path
 
 class VoiceShieldInferenceEngine:
     def __init__(self, weights_path: Path = WEIGHTS_PATH):
         self.weights_path = weights_path
         self.model = None
+        self.wavlm_model = None
+        self.initialization_error: str | None = None
         self._load_model()
         
     def _load_model(self):
         if not self.weights_path.exists():
-            print(f"Notice: Model checkpoint not yet at {self.weights_path}. Will load on demand.")
+            self.initialization_error = f"Classifier artifact is missing: {self.weights_path}"
             return
-        print(f"Loading production model from {self.weights_path}...")
-        self.model = joblib.load(self.weights_path)
-        meta_clf = getattr(self.model, "meta_clf", None)
-        if meta_clf is not None and not hasattr(meta_clf, "multi_class"):
-            meta_clf.multi_class = "auto"
         try:
-            self.wavlm_model = get_wavlm_model()
+            print(f"Loading production model from {self.weights_path}...")
+            loaded_model = joblib.load(self.weights_path)
+            meta_clf = getattr(loaded_model, "meta_clf", None)
+            if meta_clf is not None and not hasattr(meta_clf, "multi_class"):
+                meta_clf.multi_class = "auto"
+            loaded_wavlm = get_wavlm_model(SETTINGS.wavlm_model_path)
         except Exception as e:
-            print(f"Notice: WavLM model loading deferred: {e}")
-            self.wavlm_model = None
+            self.initialization_error = f"Required inference component failed to load: {e}"
+            return
+        self.model = loaded_model
+        self.wavlm_model = loaded_wavlm
+        self.initialization_error = None
         print("VoiceShield model successfully loaded.")
+
+    @property
+    def is_ready(self) -> bool:
+        return self.model is not None and self.wavlm_model is not None and self.initialization_error is None
+
+    def ensure_ready(self) -> None:
+        if not self.is_ready:
+            raise ModelInitializationError(self.initialization_error or "Inference engine is not ready.")
         
     def detect_language_display(self, y: np.ndarray, sr: int = 16000) -> str:
         """
@@ -78,18 +98,17 @@ class VoiceShieldInferenceEngine:
         """
         Analyzes full audio stream with sliding window chunking.
         """
-        if self.model is None:
-            self._load_model()
-            if self.model is None:
-                raise RuntimeError("Production model weights are not yet initialized.")
+        self.ensure_ready()
                 
         # 1. Load audio bytes into 16kHz mono numpy array using robust multi-backend decoder
-        decoded = decode_audio_bytes(audio_bytes, filename=filename)
-        raw_duration_s = len(decoded) / TARGET_SAMPLE_RATE
+        prepared_audio = decode_and_prepare(audio_bytes, filename)
+        decoded = prepared_audio.decoded
+        raw_duration_s = prepared_audio.raw_duration_seconds
         if raw_duration_s < 5.0:
             raise ValueError(f"Audio is too short ({raw_duration_s:.2f}s). Record at least 5 seconds of speech.")
-        y, voiced_seconds = prepare_audio(decoded, TARGET_SAMPLE_RATE)
-        sr = TARGET_SAMPLE_RATE
+        y = prepared_audio.samples
+        voiced_seconds = prepared_audio.voiced_seconds
+        sr = prepared_audio.sample_rate
         duration_s = len(y) / sr
         
         # 2. Validation: check minimum length and non-silence
@@ -162,39 +181,34 @@ class VoiceShieldInferenceEngine:
         # 4. Aggregate Scoring: Robust Median + Mean (Learned Acoustic Evidence)
         risk_scores = [c["ai_risk_percent"] for c in chunk_results]
         worst_segment = max(risk_scores)
-        median_risk = float(np.median(risk_scores))
-        mean_risk = float(np.mean(risk_scores))
-        
-        # 50% weight on median, 50% on mean for robust aggregate risk
-        agg_risk = int(np.round(0.50 * median_risk + 0.50 * mean_risk))
-        agg_risk = max(1, min(99, agg_risk))
+        agg_risk, median_risk, mean_risk = aggregate_risk_scores(risk_scores)
         
         # 5. Optional text transcription & speech-style signal (STRICTLY ISOLATED EXPLAINABILITY).
         # STRICT REQUIREMENT: Speech style risk is NEVER blended into the acoustic ai_risk_percent!
-        try:
-            text_result = get_text_analyzer().analyze(decoded)
-        except Exception:
+        if SETTINGS.enable_text_analysis:
+            try:
+                text_result = get_text_analyzer().analyze(decoded)
+            except Exception:
+                text_result = {
+                    "transcription": "", "transcription_language": "unknown",
+                    "speech_style_risk": None, "speech_style_status": "unavailable",
+                    "speech_style_note": "Speech-to-text model is unavailable; acoustic result only."
+                }
+        else:
             text_result = {
                 "transcription": "", "transcription_language": "unknown",
-                "speech_style_risk": None, "speech_style_status": "unavailable",
-                "speech_style_note": "Speech-to-text analyzer not active."
+                "speech_style_risk": None, "speech_style_status": "disabled",
+                "speech_style_note": "Speech-to-text analysis is disabled by configuration."
             }
         pretrained_audio_risk = None
-        try:
-            pretrained_audio_risk = get_pretrained_anti_spoof().predict_risk(decoded)
-        except Exception:
-            pass
+        if SETTINGS.enable_pretrained_anti_spoof:
+            try:
+                pretrained_audio_risk = get_pretrained_anti_spoof().predict_risk(decoded)
+            except Exception:
+                pass
 
         # 6. Aggregate Verdict & Confidence
-        if agg_risk >= 62:
-            verdict = "Likely AI-Generated"
-        elif agg_risk <= 38:
-            verdict = "Likely Human"
-        else:
-            verdict = "Uncertain / Inconclusive"
-            
-        dist_from_mid = abs(agg_risk - 50.0) / 50.0
-        confidence = int(np.round(55 + dist_from_mid * 43))
+        verdict, confidence = interpret_risk(agg_risk)
         
         # 7. Aggregate Forensic Sub-scores
         avg_spectral = float(np.mean([c["explanation"]["spectral_score"] for c in chunk_results]))
@@ -243,3 +257,8 @@ def get_engine() -> VoiceShieldInferenceEngine:
     if _engine_instance is None:
         _engine_instance = VoiceShieldInferenceEngine()
     return _engine_instance
+
+
+def engine_is_ready() -> bool:
+    """Return readiness without creating an engine from a liveness probe."""
+    return _engine_instance is not None and _engine_instance.is_ready

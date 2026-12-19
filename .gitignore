@@ -14,4 +14,38 @@ data/fused_features_cache.joblib
 
 # Secrets & OS files
 .env
+.env.*
 .DS_Store
+
+# Model Assets (too large for repo, provisioned at build time)
+model_assets/
+.cache/
+hf_cache/
+
+# Logs & Temp
+*.log
+backend.log
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary Audio Files
+hard_examples/
+temp_audio/
+
+# Docker
+docker-compose.override.yml
+
+# OS
+Thumbs.db
+
+# Training Scripts & Artifacts (not for release)
+train_phase3.py
+train_candidate_phase3.py
+train_meta_only.py
+evaluate_en_hi_corrected.py
+model/train_candidate.py
+model/weights/candidate/
+tests/test_phase*.py
+V2_PROGRESS.md

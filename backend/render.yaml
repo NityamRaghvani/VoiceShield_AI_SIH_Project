@@ -1,0 +1,40 @@
+# VoiceShield V2 - Render Deployment Configuration
+# https://render.com/docs/deploy-docker-file
+
+services:
+  - type: web
+    name: voiceshield-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: backend/Dockerfile
+    buildCommand: ""
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: VOICESHIELD_PROJECT_ROOT
+        value: "/app"
+      - key: VOICESHIELD_MODEL_DIR
+        value: "/app/model"
+      - key: VOICESHIELD_WAVLM_MODEL_PATH
+        value: "/app/model_assets/wavlm-base-plus"
+      - key: VOICESHIELD_FEEDBACK_RETENTION_DAYS
+        value: "30"
+      - key: VOICESHIELD_MAX_UPLOAD_BYTES
+        value: "10485760"
+      - key: HF_HOME
+        value: "/app/model_assets"
+    disk:
+      name: wavlm-model
+      mountPath: /app/model_assets
+      sizeGB: 2
+      ephemeral: true
+
+  # Optional: Static frontend server
+  - type: static-site
+    name: voiceshield-ui
+    buildCommand: ""
+    staticPublishPath: ./public
+    envVars:
+      - key: ASSETS_URL
+        value: "https://voiceshield-api.onrender.com"
